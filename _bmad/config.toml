@@ -1,0 +1,9 @@
+[core]
+project_name = "eusoier-link-bio"
+output_folder = "{project-root}/_bmad-output"
+
+[modules.core-tools]
+design_system = "app/globals.css"
+
+[modules.method]
+repo_topology = "monorepo"

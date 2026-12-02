@@ -1,0 +1,8 @@
+# BMad Method 7: ferramenta de desenvolvimento, não publicar
+.agents
+.claude
+_bmad
+_bmad-output
+skills-lock.json
+AGENTS.md
+CLAUDE.md
