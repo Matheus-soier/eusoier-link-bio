@@ -320,8 +320,7 @@
 .priceLine b {
   color: #fff;
 }
-.priceLine span,
-.notice span {
+.priceLine span {
   margin: 0 3px;
 }
 .priceLine svg,
@@ -496,6 +495,7 @@
   background: radial-gradient(ellipse at 50% 20%, #183866, #0a172b 67%);
   text-align: center;
   padding-top: 64px;
+  padding-bottom: clamp(54px, 5vw, 76px);
 }
 .seal {
   display: block;
@@ -515,6 +515,22 @@
 .notice {
   justify-content: center;
   flex-wrap: wrap;
+  gap: 10px clamp(16px, 2vw, 30px);
+}
+.notice div,
+.notice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.notice a:hover {
+  color: var(--gold);
+}
+@media (max-width: 800px) {
+  .notice div:last-child {
+    flex-basis: 100%;
+    justify-content: center;
+  }
 }
 .faq .width {
   grid-template-columns: 0.65fr 1fr;
@@ -808,9 +824,6 @@
   .notice {
     font-size: 13px;
   }
-  .notice span {
-    margin: 0;
-  }
   .faq summary {
     font-size: 17px;
     padding: 19px 0;
@@ -836,16 +849,11 @@
   .header .width {
     width: 94%;
   }
-  .notice span {
-    display: none;
-  }
   .notice svg {
     display: none;
   }
   .notice {
-    max-width: 25ch;
-    margin-inline: auto;
-    font-size: 14px;
+    gap: 8px 14px;
   }
 }
 @media (max-width: 730px) and (max-height: 710px) {
