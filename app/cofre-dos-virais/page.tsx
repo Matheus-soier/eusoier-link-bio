@@ -115,7 +115,7 @@ const questions = [
   ],
   [
     "Vou gastar com a geração dos vídeos?",
-    "Sim. Os planos dão acesso ao material do Cofre. Os créditos de geração são pagos à parte ao serviço que você escolher. Confira a cotação do clipe antes de gerar e reserve uma margem para refazer cenas.",
+    "Sim. Você paga pelos créditos de geração de IA à parte, direto na ferramenta que escolher. Confira o preço de cada clipe antes de gerar e reserve uma margem para refazer cenas.",
   ],
   [
     "O que muda no Completo?",
@@ -443,15 +443,9 @@ function Landing() {
               </article>
             ))}
           </div>
-          <div className={s.notice}>
-            <div>
-              <LockKeyhole size={15} aria-hidden /> Compra pela Hubla
-            </div>
-            <a href="#garantia">
-              <ShieldCheck size={16} aria-hidden /> 7 dias de garantia
-            </a>
-            <div>Créditos de geração de IA à parte.</div>
-          </div>
+          <a className={s.notice} href="#garantia">
+            <ShieldCheck size={16} aria-hidden /> 7 dias de garantia
+          </a>
         </div>
       </section>
       <div className={s.width}>

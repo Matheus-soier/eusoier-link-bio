@@ -529,24 +529,11 @@
   margin-block: 16px;
 }
 .notice {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px clamp(16px, 2vw, 30px);
+  width: fit-content;
+  margin-inline: auto;
 }
-.notice div,
-.notice a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.notice a:hover {
+.notice:hover {
   color: var(--gold);
-}
-@media (max-width: 800px) {
-  .notice div:last-child {
-    flex-basis: 100%;
-    justify-content: center;
-  }
 }
 .faq .width {
   grid-template-columns: 0.65fr 1fr;
@@ -864,12 +851,6 @@
   }
   .header .width {
     width: 94%;
-  }
-  .notice svg {
-    display: none;
-  }
-  .notice {
-    gap: 8px 14px;
   }
 }
 @media (max-width: 730px) and (max-height: 710px) {
