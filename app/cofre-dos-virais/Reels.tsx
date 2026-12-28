@@ -6,26 +6,37 @@ import styles from "./reels.module.css";
 
 const reels = [
   {
+    slug: "viagem",
+    name: "Viagem das amigas",
+    post: "https://www.instagram.com/reel/DheDr9eAHkZ/",
+    scene:
+      "Jéssica se despede com a mala na mão. O Soier lê uma mensagem no tablet e muda de expressão. Depois, aparece dirigindo.",
+  },
+  {
+    slug: "hoje",
+    name: "Hoje não dá",
+    post: "https://www.instagram.com/reel/DhedJwhAEWU/",
+    scene:
+      "O Soier responde ao convite dos amigos e chega de carro vermelho. A turma para pra olhar quando ele desce.",
+  },
+  {
     slug: "pneu",
     name: "O pneu furado",
-    views: "1,2 mi",
-    post: "DhbmulSg2Kh",
+    post: "https://www.instagram.com/eusoier/reel/DhbmulSg2Kh/",
     scene:
       "Jesus fura o pneu do carro. O Soier sai de casa comemorando e leva as mãos à cabeça quando vê a roda.",
   },
   {
     slug: "porta",
     name: "A porta",
-    views: "506 mil",
-    post: "DhbuMRoAo6j",
+    post: "https://www.instagram.com/eusoier/reel/DhbuMRoAo6j/",
     scene:
       "Jesus segura a maçaneta, chorando. O Soier bate no vidro do lado de fora do quarto de hospital.",
   },
   {
     slug: "festa",
     name: "Quem ficou",
-    views: "125 mil",
-    post: "Dhb1sFDgLOY",
+    post: "https://www.instagram.com/eusoier/reel/Dhb1sFDgLOY/",
     scene:
       "O Soier abre os braços na festa à beira da piscina. Um amigo o abraça e os dois comemoram com a turma.",
   },
@@ -56,11 +67,10 @@ function Preview({ reel }: { reel: (typeof reels)[number] }) {
         </video>
         <div className={styles.caption}>
           <strong>{reel.name}</strong>
-          <span>{reel.views} visualizações</span>
         </div>
       </div>
       <a
-        href={`https://www.instagram.com/eusoier/reel/${reel.post}/`}
+        href={reel.post}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Ver ${reel.name} no Instagram em nova aba`}
@@ -74,21 +84,28 @@ function Preview({ reel }: { reel: (typeof reels)[number] }) {
 export default function Reels() {
   const strip = useRef<HTMLUListElement>(null);
 
-  function step(direction: number) {
+  function step(direction: -1 | 1) {
     const container = strip.current;
-    if (!container) return;
+    if (!container || container.children.length < 2) return;
     const cells = Array.from(container.children) as HTMLElement[];
-    const width = cells[1].offsetLeft - cells[0].offsetLeft;
-    const current = Math.round(container.scrollLeft / width);
-    const next = (current + direction + cells.length) % cells.length;
-    container.scrollTo({ left: next * width });
+    const { scrollLeft, scrollWidth, clientWidth } = container;
+    const end = scrollWidth - clientWidth;
+    const stops = cells.map((cell) =>
+      Math.min(cell.offsetLeft - cells[0].offsetLeft, end),
+    );
+    // The last card snaps to the right edge when several cards fit on screen.
+    const left =
+      direction === 1
+        ? (stops.find((x) => x > scrollLeft + 1) ?? 0)
+        : (stops.reverse().find((x) => x < scrollLeft - 1) ?? end);
+    container.scrollTo({ left });
   }
 
   return (
     <section id="reels" className={styles.reels} aria-labelledby="titulo-reels">
       <div className={styles.inner}>
         <h2 id="titulo-reels">
-          3 Reels. Cerca de <span>1,8 milhão</span> de visualizações.
+          <span>+10 milhões</span> de views em 24h.
         </h2>
         <div className={styles.toolbar}>
           <span>
@@ -119,10 +136,10 @@ export default function Reels() {
           </ul>
         </div>
         <p className={styles.note}>
-          Visualizações no meu perfil em{" "}
-          <time dateTime="2026-12-28">28/12/2026</time>. Valores arredondados.
-          Os resultados variam.{" "}
-          <span>Animações com IA inspiradas em @itskairolabs.</span>
+          Essas são algumas das minhas novelinhas. Os resultados variam.
+          <span>
+            Animações com IA inspiradas em @itskairolabs e @linkinactionig.
+          </span>
         </p>
       </div>
     </section>
