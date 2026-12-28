@@ -191,7 +191,7 @@ export default function Cofre() {
 
 function Landing() {
   // Só exibe o controle quando o build contém a trilha preparada em volume baixo.
-  const music = root + "/trilha-baixa.mp3";
+  const music = root + "/trilha-baixa.m4a";
   const hasMusic = existsSync(join(process.cwd(), "public", music));
   return (
     <main className={s.cofre} id="inicio">

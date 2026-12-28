@@ -92,6 +92,7 @@ function Preview({
           )}
           <button
             type="button"
+            data-reel-sound
             className={styles.sound}
             aria-label={`${action} — ${reel.name}`}
             aria-controls={`reel-${reel.slug}`}
@@ -173,16 +174,22 @@ export default function Reels() {
       if (document.hidden) silence(video);
     }
     // O som da novelinha tem prioridade sobre a trilha opcional da página.
-    const background = document.querySelector<HTMLAudioElement>(
-      "#inicio > header audio",
+    const background = document.querySelector<HTMLMediaElement>(
+      "#inicio > header [data-soundtrack]",
     );
-    if (background) background.muted = true;
+    if (background) {
+      background.setAttribute("data-reel-active", "");
+      background.muted = true;
+    }
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       observer.disconnect();
       video.removeEventListener("error", onError);
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      if (background) background.muted = false;
+      if (background) {
+        background.removeAttribute("data-reel-active");
+        background.muted = false;
+      }
     };
   }, [active]);
 
