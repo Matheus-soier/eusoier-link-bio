@@ -197,10 +197,6 @@
   text-align: center;
 }
 
-.note span {
-  display: block;
-}
-
 @media (width < 1120px) {
   .reels h2,
   .note {
