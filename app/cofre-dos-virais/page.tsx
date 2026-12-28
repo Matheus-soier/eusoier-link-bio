@@ -98,7 +98,7 @@ const questions = [
   ],
   [
     "O que eu recebo depois da compra?",
-    "Assim que o pagamento for aprovado, você recebe acesso à área de membros. Lá estão o guia interativo em texto e os arquivos editáveis do seu plano. O curso não inclui videoaulas nem um vídeo pronto.",
+    "Assim que o pagamento for aprovado, você recebe acesso à área de membros. Lá você assiste à aula em vídeo e baixa o guia interativo e os arquivos editáveis do seu plano.",
   ],
   [
     "Posso usar o material em outras histórias?",
@@ -348,8 +348,8 @@ function Landing() {
             Escolha seu <em>ingresso.</em>
           </h2>
           <p>
-            Pagamento único. Curso em texto com guia interativo e arquivos pra
-            baixar.
+            Pagamento único. Aula em vídeo na área de membros, guia interativo e
+            arquivos pra baixar.
           </p>
 
           <div className={t.tickets}>
