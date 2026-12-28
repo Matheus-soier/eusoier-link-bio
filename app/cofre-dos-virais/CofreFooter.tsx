@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from "lucide-react";
+import { CookiePreferences } from "./MetaPixel";
 import s from "./cofre.module.css";
 
 export const root = "/cofre-dos-virais";
@@ -86,6 +87,13 @@ export default function CofreFooter({
             </span>
             <small>© 2026 Matheus Soier</small>
           </div>
+        </div>
+        <div className={s.finePrint} id="cookies">
+          <p>
+            Esta página é independente e não tem vínculo, patrocínio ou endosso
+            do Google ou do Facebook (Meta).
+          </p>
+          {!current && <CookiePreferences />}
         </div>
       </div>
     </footer>

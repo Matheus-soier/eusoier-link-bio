@@ -1,5 +1,5 @@
 import LegalPage, { legalMetadata } from "../LegalPage";
-import { company, Contact, documents } from "../CofreFooter";
+import { company, Contact, documents, root } from "../CofreFooter";
 
 export { viewport } from "../LegalPage";
 
@@ -44,15 +44,33 @@ export default function Privacy() {
                 Usamos a Vercel para hospedar o site.
               </p>
               <p>
-                A página de vendas não instala cookies de publicidade. As
-                prévias dos Reels são exibidas pelo próprio site. O comparador
-                funciona no navegador e o cronômetro reinicia a cada abertura,
-                sem salvar um identificador do visitante para essa contagem.
+                As prévias dos Reels são exibidas pelo próprio site. O
+                comparador funciona no navegador e o cronômetro reinicia a cada
+                abertura, sem salvar um identificador do visitante para essa
+                contagem.
               </p>
               <p>
                 Se você chegar por um link de campanha, parâmetros de origem,
                 meio, campanha, termo e conteúdo (UTMs) podem seguir no link de
                 pagamento. Eles ajudam a identificar de onde vieram as vendas.
+              </p>
+              <p>
+                Só com seu consentimento ativamos o Pixel da Meta na página de
+                vendas para medir o desempenho dos anúncios. A Meta pode receber
+                o endereço da página, o IP, informações do navegador, a visita,
+                a visualização do produto e o clique para ir ao pagamento, com o
+                código da oferta, o valor e a moeda. O pixel pode gravar cookies
+                como <code>_fbp</code> e <code>_fbc</code>. Se você aceitar, o
+                identificador de clique do anúncio (<code>fbclid</code>) também
+                pode seguir no link para o pagamento.
+              </p>
+              <p>
+                Você pode recusar e continuar a compra. Guardamos sua escolha no
+                armazenamento local deste navegador, quando disponível. Para
+                mudar de ideia ou retirar o consentimento, use{" "}
+                <a href={root + "#cookies"}>Preferências de cookies</a> no
+                rodapé da página de vendas. Se limpar os dados do site ou mudar
+                de navegador, pode ser necessário escolher de novo.
               </p>
             </>
           ),
@@ -70,6 +88,17 @@ export default function Privacy() {
                 reembolso.
               </p>
               <p>
+                O pagamento acontece no ambiente da Hubla, que tem suas próprias
+                configurações de rastreamento. A escolha de cookies da página de
+                vendas vale apenas para ela. Para medir os anúncios, a
+                integração da Hubla com a Meta pode enviar dados de navegação,
+                identificadores e eventos como início do preenchimento e compra
+                aprovada, incluindo valor e moeda. Consulte as políticas da{" "}
+                <a href="https://lp.hubla.com.br/politica-privacidade">Hubla</a>{" "}
+                e da <a href="https://www.facebook.com/privacy/policy/">Meta</a>
+                .
+              </p>
+              <p>
                 Usamos essas informações para localizar a compra, liberar o
                 acesso, emitir documentos fiscais, atender pedidos de suporte e
                 tratar reembolsos. Se você falar conosco, também usamos seu
@@ -80,8 +109,9 @@ export default function Privacy() {
                 As bases legais incluem os procedimentos que você pede antes da
                 compra, a execução do contrato, o cumprimento de obrigações
                 legais ou regulatórias e o exercício regular de direitos. Para a
-                segurança do site e a análise da origem das vendas, consideramos
-                o legítimo interesse, respeitando seus direitos e expectativas.
+                segurança do site e a análise da origem das vendas por UTMs,
+                consideramos o legítimo interesse, respeitando seus direitos e
+                expectativas.
               </p>
             </>
           ),
