@@ -16,6 +16,7 @@ import { Compare, Effects, Pay, Sample } from "./controls";
 import { Fraunces } from "next/font/google";
 import { ChallengeClock, Marquee, Deadline } from "./promotion";
 import t from "./tickets.module.css";
+import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import s from "./cofre.module.css";
 
@@ -146,6 +147,58 @@ function PlansLink({ children }: { children: React.ReactNode }) {
       {children}
       <ArrowRight size={21} strokeWidth={2.6} aria-hidden />
     </a>
+  );
+}
+
+function Guarantee() {
+  return (
+    <section
+      id="garantia"
+      className={[g.guarantee, display.variable].join(" ")}
+      aria-labelledby="titulo-garantia"
+    >
+      <div className={g.badge} aria-hidden="true">
+        <svg viewBox="0 0 200 200" className={g.ring}>
+          <defs>
+            <path
+              id="anel-garantia"
+              d="M 100,183 a 83,83 0 1,1 0,-166 a 83,83 0 1,1 0,166"
+            />
+          </defs>
+          <text>
+            <textPath
+              href="#anel-garantia"
+              textLength="504"
+              lengthAdjust="spacing"
+            >
+              GARANTIA DO COFRE ✦ 7 DIAS ✦
+            </textPath>
+          </text>
+        </svg>
+        <div className={g.coin}>
+          <span>7</span> DIAS
+        </div>
+      </div>
+      <div>
+        <h2 id="titulo-garantia">
+          7 dias de garantia. <br />
+          Drama, só na&nbsp;novelinha.
+        </h2>
+        <p>
+          Abra o guia, crie seu personagem e teste a primeira cena. Se não
+          curtir, peça o{" "}
+          <a
+            href="https://help.hub.la/hc/pt-br/como-solicitar-reembolso-na-hubla"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            reembolso integral pela Hubla
+          </a>
+          . O prazo de 7 dias corridos começa no dia seguinte à sua primeira
+          compra do Cofre.
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -391,12 +444,18 @@ function Landing() {
             ))}
           </div>
           <div className={s.notice}>
-            <LockKeyhole size={15} aria-hidden /> Compra pela Hubla{" "}
-            <span>·</span> Créditos de geração de IA à parte.
+            <div>
+              <LockKeyhole size={15} aria-hidden /> Compra pela Hubla
+            </div>
+            <a href="#garantia">
+              <ShieldCheck size={16} aria-hidden /> 7 dias de garantia
+            </a>
+            <div>Créditos de geração de IA à parte.</div>
           </div>
         </div>
       </section>
       <div className={s.width}>
+        <Guarantee />
         <Deadline />
       </div>
       <section className={s.faq} id="duvidas">
