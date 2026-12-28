@@ -4,18 +4,7 @@ import { ArrowRight, MoveHorizontal, Play } from "lucide-react";
 import s from "./cofre.module.css";
 
 export function Effects() {
-  const [sticky, setSticky] = useState(false);
   useEffect(() => {
-    const intro = document.getElementById("promessa")!;
-    const plans = document.getElementById("planos")!;
-    const update = () =>
-      setSticky(
-        intro.getBoundingClientRect().bottom < -200 &&
-          plans.getBoundingClientRect().top > window.innerHeight + 160,
-      );
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -29,17 +18,9 @@ export function Effects() {
     document
       .querySelectorAll("[data-enter]")
       .forEach((el) => observer.observe(el));
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    return () => observer.disconnect();
   }, []);
-  return sticky ? (
-    <a href="#planos" className={s.sticky}>
-      Ver planos a partir de R$ 9,90 <ArrowRight size={18} aria-hidden />
-    </a>
-  ) : null;
+  return null;
 }
 
 export function Sample() {

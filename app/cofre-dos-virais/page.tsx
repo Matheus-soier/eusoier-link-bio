@@ -3,6 +3,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Star,
+  Ticket,
+  X,
   ChevronDown,
   Clapperboard,
   LockKeyhole,
@@ -10,9 +13,17 @@ import {
 } from "lucide-react";
 import { profile } from "@/lib/content";
 import { Compare, Effects, Pay, Sample } from "./controls";
+import { Fraunces } from "next/font/google";
+import { Marquee, Deadline } from "./promotion";
+import t from "./tickets.module.css";
 import Reels from "./Reels";
 import s from "./cofre.module.css";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--ticket-display",
+});
 const root = "/cofre-dos-virais";
 const url = profile.url + root;
 const title = "Cofre dos Virais | Novelinhas 3D com IA • Matheus Soier";
@@ -43,33 +54,43 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#070e1d" };
 
-const starter = [
-  "Guia interativo em sete etapas",
-  "Ficha editável do seu personagem",
-  "Modelo de prompt para cada cena",
-  "O despertador · dois prompts de 15 segundos",
-];
-const studio = [
-  "Tudo do plano Básico",
-  "Diretor de Novelinha para ChatGPT ou Claude",
-  "Cinco estruturas para criar novos roteiros",
-  "Tabela para corrigir erros nas cenas",
-  "Calculadora e planilha de custos",
-];
 const offers = [
   {
     name: "Completo",
     value: 29.9,
     href: "https://pay.hubla.com.br/BElbaDDHL3AdNpTBqTrA",
-    items: studio,
-    desc: "Por R$ 20 a mais, planeje também os próximos episódios.",
+    desc: "Crie seu primeiro Reel e aprenda a escrever os próximos com o mesmo personagem.",
+    items: [
+      [
+        "Tudo do Curso Básico",
+        "com os arquivos editáveis e o treino de 30 segundos.",
+      ],
+      [
+        "Diretor de Novelinha",
+        "entrevista você no ChatGPT ou Claude e propõe três ideias de episódio.",
+      ],
+      [
+        "5 estruturas de roteiro",
+        "pra variar o conflito, as pistas e a virada final.",
+      ],
+      ["12 consertos", "pra corrigir uma cena sem refazer o vídeo inteiro."],
+      [
+        "Calculadora e planilha",
+        "pra saber quanto custa cada tentativa antes de gerar.",
+      ],
+    ],
   },
   {
     name: "Básico",
     value: 9.9,
     href: "https://pay.hubla.com.br/jRSsTPjc4gmWpn5jtpBt",
-    items: starter,
-    desc: "Pra começar com uma história guiada.",
+    desc: "Faça uma história guiada do começo ao fim.",
+    items: [
+      ["Guia em 7 etapas", "da sua foto até a publicação."],
+      ["Ficha do personagem", "pra repetir rosto e roupa nas cenas."],
+      ["Modelo de prompt", "pra dirigir uma cena de cada vez."],
+      ["O despertador", "com roteiro e dois prompts de 15 segundos."],
+    ],
   },
 ];
 const questions = [
@@ -127,6 +148,7 @@ export default function Cofre() {
     <main className={s.cofre} id="inicio">
       <Effects />
       <header className={s.header}>
+        <Marquee />
         <div className={s.width}>
           <Brand />
           <nav aria-label="Nesta página">
@@ -134,9 +156,7 @@ export default function Cofre() {
             <a href="#como">Como funciona</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
-          <a className={s.jump} href="#planos">
-            Ver planos <ArrowUpRight size={17} aria-hidden />
-          </a>
+          <Deadline compact />
         </div>
       </header>
       <section className={s.hero} aria-labelledby="promessa">
@@ -270,7 +290,7 @@ export default function Cofre() {
           </div>
         </div>
       </section>
-      <section className={s.plans} id="planos">
+      <section className={[s.plans, display.variable].join(" ")} id="planos">
         <div className={s.width}>
           <img
             className={s.seal}
@@ -280,35 +300,74 @@ export default function Cofre() {
             src={root + "/marca.webp"}
             alt="Cofre dos Virais"
           />
-          <h2>
-            Escolha o seu <em>plano.</em>
+          <h2 className={t.title}>
+            Escolha seu <em>ingresso.</em>
           </h2>
           <p>
-            Curso em texto com guia interativo e arquivos para baixar. Pague uma
-            vez.
+            Pagamento único. Curso em texto com guia interativo e arquivos pra
+            baixar.
           </p>
-          <div className={s.tickets}>
+
+          <div className={t.tickets}>
             {offers.map(({ name, value, href, desc, items }, i) => (
-              <article key={name} className={i === 0 ? s.featured : s.standard}>
-                <div className={s.planName}>
+              <article key={name} className={i === 0 ? t.gold : t.silver}>
+                <div className={t.top}>
+                  <span>
+                    <Ticket size={18} aria-hidden />{" "}
+                    {i === 0 ? "Ingresso de ouro" : "Ingresso simples"}
+                  </span>
+                  {i === 0 ? (
+                    <b>
+                      <Star size={12} fill="currentColor" aria-hidden />{" "}
+                      Recomendado
+                    </b>
+                  ) : (
+                    <i aria-hidden>CDV · 3D</i>
+                  )}
+                </div>
+                <div className={t.body}>
                   <h3>Curso {name}</h3>
-                  {i === 0 && <span>Recomendado</span>}
+                  <p>{desc}</p>
+                  <div className={t.price}>
+                    <span>R$</span>
+                    {value.toFixed(2).replace(".", ",")}
+                  </div>
+                  <small>à vista · sem mensalidade</small>
+                  <ul>
+                    {items.map(([a, b]) => (
+                      <li key={a}>
+                        <Check size={18} strokeWidth="3" aria-hidden />
+                        <span>
+                          <strong>{a}</strong> {b}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {i === 1 ? (
+                    <div className={t.excluded}>
+                      <X size={17} aria-hidden />{" "}
+                      <span>
+                        Ficam de fora o Diretor, as cinco estruturas, os
+                        consertos e a calculadora com planilha.
+                      </span>
+                    </div>
+                  ) : (
+                    <div className={t.bonus}>
+                      <Star size={18} fill="currentColor" aria-hidden />
+                      <span>
+                        <b>Só R$ 20 a mais</b> pra levar todas as ferramentas do
+                        Completo.
+                      </span>
+                    </div>
+                  )}
                 </div>
-                <p>{desc}</p>
-                <div className={s.amount}>
-                  <span>R$</span>
-                  {value.toFixed(2).replace(".", ",")}
-                  <small>à vista</small>
+                <div className={t.stub}>
+                  <Pay name={name} value={value} href={href} />
+                  <div className={t.code} aria-hidden>
+                    <i />
+                    COFRE DOS VIRAIS · {i === 0 ? "OURO" : "SIMPLES"}
+                  </div>
                 </div>
-                <ul>
-                  {items.map((item) => (
-                    <li key={item}>
-                      <Check size={17} strokeWidth="3" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Pay href={href} name={name} value={value} />
               </article>
             ))}
           </div>
@@ -318,6 +377,9 @@ export default function Cofre() {
           </div>
         </div>
       </section>
+      <div className={s.width}>
+        <Deadline />
+      </div>
       <section className={s.faq} id="duvidas">
         <div className={s.width}>
           <h2>

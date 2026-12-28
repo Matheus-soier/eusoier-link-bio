@@ -1,0 +1,406 @@
+.title {
+  font-family: var(--ticket-display), Georgia, serif;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+}
+.tickets {
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+  margin: 46px auto 30px;
+  color: #081734;
+  text-align: left;
+}
+.gold,
+.silver {
+  --pad: clamp(28px, 2.6vw, 40px);
+  --paper: #e5eaf0;
+  --ink: #26374a;
+  --chip: #273950;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  transition: transform 0.32s;
+  filter: drop-shadow(0 10px 26px #0004);
+}
+.gold {
+  --paper: #ffdc80;
+  --ink: #0c1932;
+  --chip: #122b59;
+  filter: drop-shadow(0 0 20px #ffbf2b26) drop-shadow(0 20px 30px #0003);
+}
+.top,
+.body,
+.stub {
+  background-color: var(--paper);
+  padding-inline: var(--pad);
+}
+.top,
+.top span,
+.top b,
+.code,
+.price,
+.body li,
+.bonus,
+.excluded {
+  display: flex;
+  align-items: center;
+}
+.top {
+  position: relative;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 23px 23px 0 0;
+  min-height: 69px;
+  background: linear-gradient(125deg, #f6f9fd, #d2ddee);
+  border-bottom: 2px dashed #1728494d;
+}
+.top span,
+.top i,
+.code {
+  font:
+    700 12px var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  gap: 8px;
+}
+.top i {
+  font-style: normal;
+  opacity: 0.8;
+}
+.top b {
+  font-size: 12px;
+  color: #ffdd81;
+  background: #0d2044;
+  padding: 6px 12px;
+  gap: 6px;
+  border-radius: 24px;
+  font-weight: 720;
+}
+.gold .top {
+  background: linear-gradient(
+    118deg,
+    #ffb420,
+    #ffe998 42%,
+    #ffc13e 67%,
+    #ea9010
+  );
+  box-shadow: inset 0 1px 0 #fff5b6;
+}
+.body {
+  padding-top: 28px;
+  padding-bottom: 22px;
+  background: linear-gradient(115deg, #fafafa, #e4ebf3);
+}
+.gold .body {
+  background:
+    radial-gradient(ellipse at 99% 0%, #fff1c0, transparent 49%),
+    linear-gradient(145deg, #ffdf8e, #fff2c5 60%, #ffdb79);
+}
+.body h3,
+.price {
+  font-family: var(--ticket-display), Georgia, serif;
+  letter-spacing: -0.06em;
+  font-weight: 900;
+  line-height: 1;
+}
+.body h3 {
+  font-size: clamp(32px, 3vw, 45px);
+}
+.body > p {
+  line-height: 1.4;
+  font-size: 17px;
+  margin: 12px 0 18px;
+  max-width: 39ch;
+  text-wrap: pretty;
+}
+.price {
+  gap: 10px;
+  font-size: clamp(83px, 8vw, 115px);
+  color: #081631;
+}
+.price span {
+  font: 850 0.31em var(--font-geist-sans);
+  letter-spacing: -0.06em;
+}
+.silver .price {
+  font-size: clamp(66px, 6.3vw, 91px);
+  color: var(--ink);
+}
+.body small {
+  display: block;
+  font-weight: 720;
+  font-size: 17px;
+  margin-top: 6px;
+}
+.body ul {
+  display: grid;
+  gap: 13px;
+  padding: 22px 0;
+  border-top: 1px solid #08163130;
+  margin-top: 20px;
+}
+.body li,
+.bonus,
+.excluded {
+  align-items: flex-start;
+  gap: 11px;
+  line-height: 1.38;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.body li svg,
+.bonus svg,
+.excluded svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.body strong {
+  font-weight: 785;
+}
+.gold .body li svg {
+  background: #153667;
+  border-radius: 50%;
+  padding: 3px;
+  color: #ffe086;
+}
+.bonus {
+  background: #ffbc2852;
+  border: 1px solid #d48a1a77;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.excluded {
+  color: #516174;
+  font-size: 15px;
+  padding: 15px 0 0;
+  border-top: 1px solid #14233a26;
+}
+.stub {
+  position: relative;
+  padding-block: 25px 20px;
+  background: linear-gradient(135deg, #e6ecf4, #cdd6e3);
+  border-top: 2px dashed #07122c5e;
+  border-radius: 0 0 23px 23px;
+}
+.gold .stub {
+  background: linear-gradient(125deg, #ffbb27, #ffe38b 55%, #f6a317);
+}
+.top:before,
+.top:after,
+.stub:before,
+.stub:after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -16px;
+  left: -15px;
+  background: #10203e;
+  width: 30px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.top:before,
+.top:after {
+  top: auto;
+  bottom: -16px;
+}
+.top:after,
+.stub:after {
+  left: auto;
+  right: -15px;
+}
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .top,
+  .stub,
+  .body {
+    --cut:
+      radial-gradient(circle at 0 100%, transparent 14px, black 15px),
+      radial-gradient(circle at 100% 100%, transparent 14px, black 15px);
+    mask-image: var(--cut);
+    mask-composite: intersect;
+  }
+  .stub {
+    --cut:
+      radial-gradient(circle at 0 0, transparent 14px, black 15px),
+      radial-gradient(circle at 100% 0, transparent 14px, black 15px);
+  }
+  .body {
+    --cut:
+      radial-gradient(circle at 0 0, transparent 14px, black 15px),
+      radial-gradient(circle at 100% 0, transparent 14px, black 15px),
+      radial-gradient(circle at 0 100%, transparent 14px, black 15px),
+      radial-gradient(circle at 100% 100%, transparent 14px, black 15px);
+  }
+  .top:before,
+  .top:after,
+  .stub:before,
+  .stub:after {
+    display: none;
+  }
+}
+.code {
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: 21px;
+  letter-spacing: 0.09em;
+  font-size: 10px;
+}
+.code i {
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 4px,
+    currentColor 4px 7px,
+    transparent 7px 9px,
+    currentColor 9px 10px,
+    transparent 10px 12px,
+    currentColor 12px 17px,
+    transparent 17px 21px,
+    currentColor 21px 23px,
+    transparent 23px 25px
+  );
+  height: 25px;
+  flex: 1;
+  opacity: 0.9;
+}
+.tickets .stub a {
+  min-height: 58px;
+  font-size: 18px;
+  width: 100%;
+  padding: 12px 10px;
+  gap: 9px;
+  box-shadow: none;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: #192b46;
+}
+.tickets .gold .stub a {
+  min-height: 66px;
+  background: linear-gradient(150deg, #1c4181, #081831 70%);
+  color: white;
+  border-color: #061128;
+  box-shadow:
+    0 4px #051023,
+    0 6px 16px #533b092e;
+  font-size: 20px;
+}
+.silver .stub a:before {
+  display: none;
+}
+.tickets .stub a:focus-visible {
+  outline: 3px solid #375ebe;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gold:hover,
+  .silver:hover {
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 990px) {
+  .tickets {
+    gap: 18px;
+  }
+  .gold,
+  .silver {
+    --pad: 23px;
+  }
+  .top span,
+  .top i {
+    font-size: 10px;
+  }
+  .body > p,
+  .body li {
+    font-size: 15px;
+  }
+  .tickets .stub a,
+  .tickets .gold .stub a {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .top b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 820px) {
+  .tickets {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 520px;
+    margin-top: 30px;
+  }
+  .silver {
+    width: 95%;
+    margin: auto;
+  }
+  .price {
+    font-size: clamp(75px, 21vw, 106px);
+  }
+  .body h3 {
+    font-size: clamp(30px, 8.5vw, 42px);
+  }
+  .top {
+    min-height: 58px;
+  }
+  .body {
+    padding-top: 22px;
+  }
+  .top span {
+    letter-spacing: 0.07em;
+  }
+  .body ul {
+    gap: 11px;
+  }
+  .body small {
+    font-size: 16px;
+  }
+  .code {
+    font-size: 9px;
+  }
+  .body li {
+    gap: 8px;
+  }
+  .bonus {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .stub {
+    padding-block: 22px 16px;
+  }
+}
+@media (max-width: 385px) {
+  .top b {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .top span {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .gold,
+  .silver {
+    --pad: 18px;
+  }
+  .top i {
+    font-size: 9px;
+  }
+  .tickets .stub a,
+  .tickets .gold .stub a {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .body h3 {
+    font-size: 28px;
+  }
+  .price {
+    font-size: 69px;
+  }
+  .body li {
+    font-size: 14px;
+  }
+}
