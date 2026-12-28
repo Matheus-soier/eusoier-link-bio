@@ -22,26 +22,26 @@ export default function Terms() {
               <p>
                 A <strong>{company.name}</strong>, CNPJ {company.id}, oferece o
                 Cofre dos Virais, um material digital de Matheus Soier para
-                aprender a criar histórias animadas com inteligência artificial.
+                aprender a criar histórias animadas em 3D.
               </p>
               <ul>
                 <li>
-                  <strong>Curso Básico.</strong> Guia interativo em sete etapas,
-                  ficha do personagem, modelo de prompt e exercício de uma
-                  história de 30 segundos com roteiro e dois pedidos de 15
-                  segundos.
+                  <strong>Curso Básico.</strong> Guia interativo, material de
+                  apoio para o personagem, modelos editáveis e o exercício “O
+                  Despertador”, uma história de 30 segundos.
                 </li>
                 <li>
-                  <strong>Curso Completo.</strong> Todo o Básico, mais o Diretor
-                  de Novelinha, cinco estruturas de roteiro, doze sugestões de
-                  correção, calculadora e planilha de custos.
+                  <strong>Curso Completo.</strong> Todo o Básico, mais material
+                  para desenvolver três ideias de episódio, cinco modelos de
+                  história, doze soluções para problemas comuns e recursos para
+                  o controle de custos.
                 </li>
               </ul>
               <p>
                 O conteúdo é escrito, com arquivos editáveis. As cenas e os
                 Reels da página são exemplos. A compra não inclui videoaulas,
-                produção de um vídeo sob encomenda, clipes prontos nem
-                assinaturas ou créditos das ferramentas de IA.
+                produção de um vídeo sob encomenda, vídeos prontos, assinaturas
+                de terceiros ou créditos de IA.
               </p>
             </>
           ),
@@ -93,7 +93,7 @@ export default function Terms() {
         },
         {
           id: "uso",
-          title: "Uso dos arquivos e da IA",
+          title: "Uso dos arquivos e serviços externos",
           content: (
             <>
               <p>
@@ -104,10 +104,10 @@ export default function Terms() {
                 segurança.
               </p>
               <p>
-                As ferramentas de IA e edição têm preços, limites e regras
-                próprias. Confira os custos antes de gerar uma cena. Use fotos,
-                vozes, músicas e outros materiais com as permissões necessárias
-                e observe as regras da plataforma em que publicar.
+                Os serviços externos têm preços, limites e regras próprias.
+                Confira os custos antes de usar cada serviço. Use fotos, vozes,
+                músicas e outros materiais com as permissões necessárias e
+                observe as regras da plataforma em que publicar.
               </p>
               <p>
                 Os exemplos de alcance são resultados anteriores. A compra não

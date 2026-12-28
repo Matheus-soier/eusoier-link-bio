@@ -256,19 +256,18 @@ export function Pay({
               <p>Você leva tudo do Básico e mais 4 extras.</p>
               <ul>
                 <li>
-                  <Check aria-hidden />
-                  Diretor de Novelinha pra gerar ideias
+                  <Check aria-hidden />3 ideias de episódio pra sua história
                 </li>
                 <li>
-                  <Check aria-hidden />5 estruturas de roteiro com virada
-                </li>
-                <li>
-                  <Check aria-hidden />
-                  12 consertos pra salvar suas cenas
+                  <Check aria-hidden />5 modelos de história
                 </li>
                 <li>
                   <Check aria-hidden />
-                  Calculadora e planilha de custos
+                  12 soluções pra problemas comuns
+                </li>
+                <li>
+                  <Check aria-hidden />
+                  Controle de custos por episódio
                 </li>
               </ul>
               <div className={u.price} id="preco-oferta">
