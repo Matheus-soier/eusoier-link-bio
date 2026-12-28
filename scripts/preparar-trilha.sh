@@ -1,0 +1,23 @@
+#!/bin/sh
+# Prepara apenas um arquivo de áudio local autorizado para uso na página.
+set -eu
+if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+  printf '%s\n' 'Informe um arquivo de áudio local.' >&2
+  exit 1
+fi
+base=$(cd "$(dirname "$0")/.." && pwd)
+target="$base/public/cofre-dos-virais/trilha-baixa.mp3"
+if [ -e "$target" ]; then
+  printf '%s\n' 'Já existe uma trilha no projeto. Preserve a versão atual antes da troca.' >&2
+  exit 1
+fi
+# O ganho fica no arquivo para funcionar inclusive em celulares que ignoram audio.volume.
+# Alvo de -32 LUFS e pico de -16 dBTP antes da codificação MP3.
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/trilha.mp3"; rmdir "$tmp"' EXIT
+ffmpeg -nostdin -hide_banner -loglevel error -xerror -protocol_whitelist file \
+  -i "$1" -map 0:a:0 -vn -map_metadata -1 -map_chapters -1 \
+  -af 'loudnorm=I=-24:LRA=20:TP=-8,volume=-8dB' \
+  -ar 44100 -ac 2 -c:a libmp3lame -b:a 128k "$tmp/trilha.mp3"
+test -s "$tmp/trilha.mp3"
+cp -n "$tmp/trilha.mp3" "$target"

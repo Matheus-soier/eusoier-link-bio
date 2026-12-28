@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   ArrowRight,
   Check,
@@ -19,6 +21,7 @@ import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import CofreFooter, { Brand, root } from "./CofreFooter";
 import { MetaPixel } from "./MetaPixel";
+import Soundtrack from "./Soundtrack";
 import s from "./cofre.module.css";
 
 const display = Fraunces({
@@ -187,6 +190,9 @@ export default function Cofre() {
 }
 
 function Landing() {
+  // Só exibe o controle quando o build contém a trilha preparada em volume baixo.
+  const music = root + "/trilha-baixa.mp3";
+  const hasMusic = existsSync(join(process.cwd(), "public", music));
   return (
     <main className={s.cofre} id="inicio">
       <Effects />
@@ -199,6 +205,7 @@ function Landing() {
             <a href="#como">O curso</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
+          {hasMusic && <Soundtrack src={music} />}
           <Deadline compact />
         </div>
       </header>
