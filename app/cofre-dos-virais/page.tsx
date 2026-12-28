@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   Star,
   Ticket,
@@ -18,6 +17,7 @@ import { ChallengeClock, Marquee, Deadline } from "./promotion";
 import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
+import CofreFooter, { Brand, root } from "./CofreFooter";
 import s from "./cofre.module.css";
 
 const display = Fraunces({
@@ -25,7 +25,6 @@ const display = Fraunces({
   weight: ["900"],
   variable: "--ticket-display",
 });
-const root = "/cofre-dos-virais";
 const url = profile.url + root;
 const title = "Cofre dos Virais | Novelinhas 3D com IA • Matheus Soier";
 const description =
@@ -127,20 +126,6 @@ const questions = [
   ],
 ];
 
-function Brand() {
-  return (
-    <a
-      className={s.brand}
-      href="#inicio"
-      aria-label="Cofre dos Virais, voltar ao topo"
-    >
-      <img src={root + "/soier.webp"} width="54" height="54" alt="" />
-      <span>
-        Cofre dos <strong>Virais</strong>
-      </span>
-    </a>
-  );
-}
 function PlansLink({ children }: { children: React.ReactNode }) {
   return (
     <a href="#planos" className={s.go}>
@@ -470,19 +455,7 @@ function Landing() {
           </div>
         </div>
       </section>
-      <footer className={s.footer}>
-        <div className={s.width}>
-          <Brand />
-          <span>© 2026 Matheus Soier</span>
-          <a
-            href="https://www.instagram.com/eusoier/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            @eusoier <ArrowUpRight size={15} aria-hidden />
-          </a>
-        </div>
-      </footer>
+      <CofreFooter />
     </main>
   );
 }
