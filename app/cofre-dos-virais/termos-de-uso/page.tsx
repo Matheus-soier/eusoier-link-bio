@@ -38,10 +38,10 @@ export default function Terms() {
                 </li>
               </ul>
               <p>
-                O conteúdo é escrito, com arquivos editáveis. As cenas e os
-                Reels da página são exemplos. A compra não inclui videoaulas,
-                produção de um vídeo sob encomenda, vídeos prontos, assinaturas
-                de terceiros ou créditos de IA.
+                O curso inclui uma aula em vídeo na área de membros e os
+                materiais do plano escolhido. As cenas e os Reels da página são
+                exemplos. A compra não inclui a produção de um vídeo sob
+                encomenda, assinaturas de terceiros ou créditos de IA.
               </p>
             </>
           ),
@@ -74,8 +74,9 @@ export default function Terms() {
             <>
               <p>
                 Após a confirmação do pagamento, entre na área de membros da
-                Hubla com o e-mail usado na compra. Baixe o arquivo ZIP do plano
-                escolhido, extraia o conteúdo e abra{" "}
+                Hubla com o e-mail usado na compra. Você pode assistir à aula em
+                vídeo ali mesmo. Para acessar o guia, baixe o arquivo ZIP do
+                plano escolhido, extraia o conteúdo e abra{" "}
                 <strong>Abrir-guia.html</strong> no navegador.
               </p>
               <p>
