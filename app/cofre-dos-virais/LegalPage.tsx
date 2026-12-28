@@ -19,7 +19,7 @@ export function legalMetadata(key: DocumentKey, description: string): Metadata {
   const doc = documents[key];
   const title = doc.title + " | Cofre dos Virais";
   const url = profile.url + doc.path;
-  const images = [profile.url + root + "/social.jpg"];
+  const images = [profile.url + root + "/novelinha-3d.jpg"];
   return {
     title,
     description,

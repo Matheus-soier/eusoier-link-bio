@@ -27,12 +27,12 @@ const display = Fraunces({
   variable: "--ticket-display",
 });
 const url = profile.url + root;
-const title = "Cofre dos Virais | Novelinhas 3D com IA • Matheus Soier";
+const title = "Cofre dos Virais | Novelinhas 3D • Matheus Soier";
 const description =
-  "Transforme suas fotos em um personagem e crie sua primeira novelinha 3D com IA. Guia interativo, prompts editáveis e um episódio de treino.";
+  "Aprenda com Matheus Soier a criar sua primeira novelinha 3D e seja o personagem dos seus próprios Reels. Planos a partir de R$ 9,90.";
 const images = [
   {
-    url: url + "/social.jpg",
+    url: url + "/novelinha-3d.jpg",
     width: 1200,
     height: 630,
     alt: "Matheus Soier no Cofre dos Virais",
@@ -61,25 +61,16 @@ const offers = [
     name: "Completo",
     value: regularPrice,
     href: "https://pay.hubla.com.br/BElbaDDHL3AdNpTBqTrA",
-    desc: "Crie seu primeiro Reel e aprenda a escrever os próximos com o mesmo personagem.",
+    desc: "Crie seu primeiro episódio e tenha ideias pra continuar a série.",
     items: [
       [
         "Tudo do Curso Básico",
         "com os arquivos editáveis e o treino de 30 segundos.",
       ],
-      [
-        "Diretor de Novelinha",
-        "entrevista você no ChatGPT ou Claude e propõe três ideias de episódio.",
-      ],
-      [
-        "5 estruturas de roteiro",
-        "pra variar o conflito, as pistas e a virada final.",
-      ],
-      ["12 consertos", "pra corrigir uma cena sem refazer o vídeo inteiro."],
-      [
-        "Calculadora e planilha",
-        "pra saber quanto custa cada tentativa antes de gerar.",
-      ],
+      ["3 ideias de episódio", "pensadas pra sua história."],
+      ["5 modelos de história", "pra variar os próximos episódios."],
+      ["12 soluções", "pros problemas mais comuns nas suas cenas."],
+      ["Controle de custos", "pra planejar quanto gastar em cada episódio."],
     ],
   },
   {
@@ -91,39 +82,39 @@ const offers = [
     },
     value: 9.9,
     href: "https://pay.hubla.com.br/jRSsTPjc4gmWpn5jtpBt",
-    desc: "Faça uma história guiada do começo ao fim.",
+    desc: "Faça sua primeira novelinha com um exemplo do começo ao fim.",
     items: [
-      ["Guia em 7 etapas", "da sua foto até a publicação."],
-      ["Ficha do personagem", "pra repetir rosto e roupa nas cenas."],
-      ["Modelo de prompt", "pra dirigir uma cena de cada vez."],
-      ["O despertador", "com roteiro e dois prompts de 15 segundos."],
+      ["Guia interativo", "pra começar do zero e acompanhar seu progresso."],
+      ["Material do personagem", "pra deixar a novelinha com a sua cara."],
+      ["Arquivos editáveis", "pra adaptar à sua história."],
+      ["O Despertador", "seu episódio de treino de 30 segundos."],
     ],
   },
 ];
 const questions = [
   [
     "Preciso gravar meu rosto ou saber desenhar?",
-    "Você usa fotos como referência. Quem aparece na história é o personagem. O guia mostra como descrever o rosto, a roupa e o cenário e como conferir se a IA manteve esses detalhes.",
+    "Não. Você pode ser o personagem da sua novelinha sem aparecer na câmera e sem ter experiência com desenho.",
   ],
   [
     "O que eu recebo depois da compra?",
-    "A Hubla libera a área de membros após a confirmação do pagamento. Lá você baixa o kit do seu plano, descompacta o ZIP e abre o guia no navegador. É um material escrito e interativo, com arquivos editáveis. Não inclui videoaulas nem um vídeo pronto.",
+    "Assim que o pagamento for aprovado, você recebe acesso à área de membros. Lá estão o guia interativo em texto e os arquivos editáveis do seu plano. O curso não inclui videoaulas nem um vídeo pronto.",
   ],
   [
-    "Quais ferramentas vou usar?",
-    "Você pode planejar as cenas no ChatGPT ou no Claude. O guia usa o HappyWan como referência para gerar os clipes. Para juntar as partes e publicar, pode usar um editor como o CapCut ou o próprio Instagram.",
+    "Posso usar o material em outras histórias?",
+    "Pode. O Despertador é o episódio de treino. Depois, você pode adaptar os materiais do curso e publicar histórias suas.",
   ],
   [
-    "Vou gastar com a geração dos vídeos?",
-    "Sim. Você paga pelos créditos de geração de IA à parte, direto na ferramenta que escolher. Confira o preço de cada clipe antes de gerar e reserve uma margem para refazer cenas.",
+    "Tem algum custo além do curso?",
+    "Sim. Os créditos de geração de IA são pagos à parte nos dois planos. O valor varia conforme o uso. O curso tem pagamento único.",
   ],
   [
-    "O que muda no Completo?",
-    "No Básico você segue o exercício de 30 segundos. O Completo inclui também um prompt que entrevista você para montar o roteiro, cinco estruturas de história, uma tabela de consertos e ferramentas para calcular o gasto antes de gerar.",
+    "Qual plano faz mais sentido pra mim?",
+    "Se você quer experimentar o formato com um episódio de 30 segundos, o Básico já inclui o treino inteiro. Se a ideia é publicar uma série, o Completo traz também ideias pra novos episódios, modelos de história, soluções pra problemas comuns e controle de custos.",
   ],
   [
     "Tem garantia de visualizações?",
-    "Ninguém pode garantir isso. Os números desta página são do meu perfil, que já tinha público. Você aprende como montar o vídeo, observar onde as pessoas saem e testar uma abertura diferente no próximo.",
+    "Não. Esses números são dos meus Reels e eu já tinha público quando publiquei. O alcance de cada vídeo varia.",
   ],
 ];
 
@@ -171,8 +162,7 @@ function Guarantee() {
           Drama, só na&nbsp;novelinha.
         </h2>
         <p>
-          Abra o guia, crie seu personagem e teste a primeira cena. Se não
-          curtir, peça o{" "}
+          Se o curso não for pra você, peça o{" "}
           <a
             href="https://help.hub.la/hc/pt-br/como-solicitar-reembolso-na-hubla"
             target="_blank"
@@ -206,7 +196,7 @@ function Landing() {
           <Brand />
           <nav aria-label="Nesta página">
             <a href="#reels">Os Reels</a>
-            <a href="#como">Como funciona</a>
+            <a href="#como">O curso</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
           <Deadline compact />
@@ -240,8 +230,8 @@ function Landing() {
               <Clapperboard size={18} aria-hidden /> Por Matheus Soier
             </p>
             <h1 id="promessa">
-              Transforme sua <br />
-              foto em uma
+              Sua história <br />
+              pode virar uma
               <br />
               <em>
                 novelinha 3D.
@@ -257,9 +247,9 @@ function Landing() {
               </em>
             </h1>
             <p className={s.intro}>
-              Eu virei personagem dos meus próprios Reels. Agora vou te mostrar
-              como criar o seu com IA e contar uma história sem gravar um
-              segundo.
+              Eu virei personagem dos meus próprios Reels. No Cofre, eu te
+              ensino a criar o seu e estrelar uma história sem aparecer na
+              câmera.
             </p>
             <div className={s.actions}>
               <PlansLink>Quero abrir o cofre</PlansLink>
@@ -288,12 +278,12 @@ function Landing() {
               desculpa. Quando ele acorda, já são dez da manhã.
             </p>
             <p>
-              Você já quer saber o motivo. É assim que eu abro uma história. No
-              seu primeiro treino, você vai montar essa cena e revelar a
-              resposta em dois clipes de 15 segundos.
+              O que ela sabia que ele ainda não sabia? Você descobre a resposta
+              em “O Despertador”, o episódio de 30 segundos que vai criar no seu
+              primeiro treino.
             </p>
             <a className={s.textLink} href="#guia">
-              Ver o passo a passo <ChevronDown size={18} aria-hidden />
+              O que vem no Cofre <ChevronDown size={18} aria-hidden />
             </a>
           </div>
           <Compare />
@@ -307,7 +297,7 @@ function Landing() {
               loading="lazy"
               width={1122}
               height={1402}
-              alt="SOIER desenha o plano do despertador no estúdio."
+              alt="SOIER no estúdio com o personagem de O Despertador."
             />
           </div>
           <div>
@@ -315,28 +305,28 @@ function Landing() {
               <LockKeyhole size={16} aria-hidden /> Dentro do cofre
             </p>
             <h2>
-              Da sua foto até <em>o primeiro Reel.</em>
+              O que você vai <em>criar.</em>
             </h2>
             <ol>
               <li>
-                <h3>Monte seu personagem</h3>
+                <h3>Um personagem com a sua cara</h3>
                 <p>
-                  Escolha as fotos e preencha a ficha. No meu caso, confira os
-                  cachos, o bordado no boné e a corrente com meu nome.
+                  O boné azul e a corrente SOIER me entregam. Qual detalhe faria
+                  seus amigos te reconhecerem de cara?
                 </p>
               </li>
               <li>
-                <h3>Dirija uma cena por vez</h3>
+                <h3>Um episódio pra praticar</h3>
                 <p>
-                  Copie o prompt, troque os detalhes e confira o enquadramento.
-                  Se o relógio mudar de mão sozinho, você já sabe onde corrigir.
+                  Ainda sem ideia pro primeiro vídeo? Você já começa com a
+                  história do despertador, do início até o desfecho.
                 </p>
               </li>
               <li>
-                <h3>Junte as partes e publique</h3>
+                <h3>Histórias que só você viveu</h3>
                 <p>
-                  Encontre o corte entre os clipes, ajuste o som e veja em que
-                  segundo as pessoas saem do seu Reel.
+                  Sabe aquela viagem que deu tudo errado e hoje você conta dando
+                  risada? Ela pode virar seu próximo Reel.
                 </p>
               </li>
             </ol>
@@ -401,15 +391,15 @@ function Landing() {
                     <div className={t.excluded}>
                       <X size={17} aria-hidden />{" "}
                       <span>
-                        Ficam de fora o Diretor, as cinco estruturas, os
-                        consertos e a calculadora com planilha.
+                        As ideias de episódio, os 5 modelos, as 12 soluções e o
+                        controle de custos são exclusivos do Completo.
                       </span>
                     </div>
                   ) : (
                     <div className={t.bonus}>
                       <Star size={18} fill="currentColor" aria-hidden />
                       <span>
-                        <b>Só R$ 20 a mais</b> pra levar todas as ferramentas do
+                        <b>Só R$ 20 a mais</b> pra levar os 4 extras do
                         Completo.
                       </span>
                     </div>

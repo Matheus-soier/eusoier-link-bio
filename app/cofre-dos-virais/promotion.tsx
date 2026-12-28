@@ -95,9 +95,8 @@ export function Deadline({ compact = false }: { compact?: boolean }) {
         <strong>Desafio de 48h</strong>
       </div>
       <p>
-        Crie seu personagem no primeiro dia e monte o Reel no segundo. A
-        contagem recomeça a cada abertura da página e não altera o preço do
-        curso.
+        Topa publicar sua primeira novelinha em 48 horas? A contagem recomeça a
+        cada abertura da página e não altera o preço do curso.
       </p>
       <div>
         <time>{hhmmss(left)}</time>

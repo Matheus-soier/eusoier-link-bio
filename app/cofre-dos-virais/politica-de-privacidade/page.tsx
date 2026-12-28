@@ -118,7 +118,7 @@ export default function Privacy() {
         },
         {
           id: "guia",
-          title: "Guia, fotos e ferramentas de IA",
+          title: "Guia, fotos e serviços externos",
           content: (
             <>
               <p>
@@ -129,10 +129,10 @@ export default function Privacy() {
               </p>
               <p>
                 O guia não envia suas fotos ou os textos que você edita para a
-                SINAPSE. Se você copiar um pedido ou enviar uma imagem para uma
-                ferramenta de IA, esse serviço tratará o conteúdo conforme as
-                regras dele. Confira as configurações de privacidade e só use
-                imagens que você tenha autorização para enviar.
+                SINAPSE. Se você compartilhar textos ou imagens com um serviço
+                externo, ele tratará o conteúdo conforme as próprias regras.
+                Confira as configurações de privacidade e só use imagens que
+                você tenha autorização para enviar.
               </p>
             </>
           ),
