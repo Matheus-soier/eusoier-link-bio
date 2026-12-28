@@ -37,9 +37,7 @@
 .toolbar > span,
 .navigation,
 .navigation button,
-.cell a,
-.caption,
-.control {
+.cell a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +119,6 @@
   isolation: isolate;
   width: 100%;
   aspect-ratio: 9/16;
-  cursor: pointer;
   overflow: hidden;
   border-radius: 12px;
   background: #101d33;
@@ -145,89 +142,22 @@
 .caption {
   position: absolute;
   inset: auto 0 0;
-  gap: 12px;
-  justify-content: flex-start;
-  padding: 30% clamp(14px, 1.7vw, 24px) 8%;
+  padding: 23% clamp(14px, 1.7vw, 24px) 7%;
   background: linear-gradient(transparent, rgb(3 9 22 / 0.91) 85%);
 }
 
-.control {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  color: var(--night);
-  background: var(--gold);
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s;
-}
-
-.screen:where(
-    [data-status="ready"],
-    [data-status="paused"],
-    [data-status="playing"]
-  )
-  svg {
-  fill: currentColor;
-}
-
-.screen[data-status="playing"] .control {
-  width: 40px;
-  height: 40px;
-  color: var(--paper);
-  background: rgb(7 14 29 / 0.65);
-}
-
-.screen[data-status="playing"] .caption {
-  padding: 5%;
-  background: none;
-}
-
-.screen[data-status="playing"] .label {
-  display: none;
-}
-
-.screen[data-status="loading"] svg {
-  animation: spin 0.85s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@media (hover: hover) {
-  .screen:hover .control {
-    transform: scale(1.08);
-    background: var(--paper);
-    color: var(--night);
-  }
-}
-
-.label strong {
+.caption strong {
   display: block;
   font-size: clamp(1.15rem, 2vw, 1.48rem);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
-.label span {
+.caption span {
   display: block;
   margin-top: 6px;
   font-size: 0.875rem;
   line-height: 1.2;
-}
-
-.progress {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--gold);
-  transform-origin: left;
-  transform: scaleX(0);
 }
 
 .note {
@@ -244,14 +174,7 @@
 }
 
 @media (max-width: 900px) {
-  .control {
-    width: 40px;
-    height: 40px;
-  }
-  .caption {
-    gap: 9px;
-  }
-  .label span {
+  .caption span {
     font-size: 0.8rem;
   }
 }
@@ -288,15 +211,11 @@
     width: var(--width);
     scroll-snap-align: start;
   }
-  .label strong {
+  .caption strong {
     font-size: 1.25rem;
   }
   .caption {
     padding-inline: 18px;
-  }
-  .control {
-    width: 44px;
-    height: 44px;
   }
   .note {
     margin-top: 16px;

@@ -1,16 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  LoaderCircle,
-  Pause,
-  Play,
-  RotateCcw,
-  VolumeX,
-} from "lucide-react";
+import { useRef } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, VolumeX } from "lucide-react";
 import styles from "./reels.module.css";
 
 const reels = [
@@ -40,96 +31,34 @@ const reels = [
   },
 ];
 
-const actions = {
-  ready: ["Assistir", Play],
-  loading: ["Cancelar carregamento de", LoaderCircle],
-  playing: ["Pausar", Pause],
-  paused: ["Continuar", Play],
-  ended: ["Rever", RotateCcw],
-  error: ["Tentar novamente", RotateCcw],
-} as const;
-
-function Preview({
-  reel,
-  onStart,
-}: {
-  reel: (typeof reels)[number];
-  onStart: (video: HTMLVideoElement) => void;
-}) {
-  const video = useRef<HTMLVideoElement>(null);
-  const progress = useRef<HTMLSpanElement>(null);
-  const [status, setStatus] = useState<keyof typeof actions>("ready");
-  const [action, Icon] = actions[status];
+function Preview({ reel }: { reel: (typeof reels)[number] }) {
   const source = `/cofre-dos-virais/${reel.slug}`;
-
-  async function toggle() {
-    const player = video.current;
-    if (!player) return;
-    if (!player.paused) {
-      player.pause();
-      setStatus("paused");
-      return;
-    }
-    if (player.error) player.load();
-    if (player.ended) player.currentTime = 0;
-    onStart(player);
-    setStatus("loading");
-    try {
-      await player.play();
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError"))
-        setStatus("error");
-    }
-  }
 
   return (
     <li className={styles.cell}>
-      <button
-        type="button"
-        className={styles.screen}
-        id={`ver-${reel.slug}`}
-        data-status={status}
-        aria-label={`${action} o trecho de ${reel.name}, ${reel.views} visualizações`}
-        aria-describedby={`cena-${reel.slug}`}
-        onClick={toggle}
-      >
+      <div className={styles.screen}>
         <video
-          ref={video}
+          autoPlay
           muted
+          loop
           playsInline
-          preload="none"
-          aria-hidden="true"
+          disablePictureInPicture
           width={540}
           height={960}
-          src={`${source}.mp4`}
           poster={`${source}.webp`}
-          onPlaying={() => setStatus("playing")}
-          onPause={({ currentTarget }) =>
-            setStatus(currentTarget.ended ? "ended" : "paused")
-          }
-          onEnded={() => setStatus("ended")}
-          onError={() => setStatus("error")}
-          onTimeUpdate={({ currentTarget: player }) => {
-            if (progress.current && player.duration) {
-              progress.current.style.transform = `scaleX(${player.currentTime / player.duration})`;
-            }
-          }}
-        />
-        <span className={styles.caption}>
-          <span className={styles.control}>
-            <Icon aria-hidden size={20} />
-          </span>
-          <span className={styles.label}>
-            <strong>{reel.name}</strong>
-            <span>{reel.views} visualizações</span>
-          </span>
-        </span>
-        <span className={styles.progress} ref={progress} />
-      </button>
-      <span id={`cena-${reel.slug}`} className="sr-only">
-        {reel.scene}
-      </span>
-      {status === "error" && <p role="alert">Não deu pra carregar o trecho.</p>}
+          aria-label={reel.scene}
+        >
+          <source
+            src={`${source}.mp4`}
+            type="video/mp4"
+            media="(prefers-reduced-motion: no-preference)"
+          />
+        </video>
+        <div className={styles.caption}>
+          <strong>{reel.name}</strong>
+          <span>{reel.views} visualizações</span>
+        </div>
+      </div>
       <a
         href={`https://www.instagram.com/eusoier/reel/${reel.post}/`}
         target="_blank"
@@ -144,19 +73,6 @@ function Preview({
 
 export default function Reels() {
   const strip = useRef<HTMLUListElement>(null);
-  const activeVideo = useRef<HTMLVideoElement | null>(null);
-
-  function onStart(player: HTMLVideoElement) {
-    if (activeVideo.current !== player) activeVideo.current?.pause();
-    activeVideo.current = player;
-    const container = strip.current;
-    if (container && container.scrollWidth > container.clientWidth) {
-      const first = container.querySelector("li");
-      const cell = player.closest("li");
-      if (first && cell)
-        container.scrollLeft = cell.offsetLeft - first.offsetLeft;
-    }
-  }
 
   function step(direction: number) {
     const container = strip.current;
@@ -165,7 +81,6 @@ export default function Reels() {
     const width = cells[1].offsetLeft - cells[0].offsetLeft;
     const current = Math.round(container.scrollLeft / width);
     const next = (current + direction + cells.length) % cells.length;
-    activeVideo.current?.pause();
     container.scrollTo({ left: next * width });
   }
 
@@ -199,7 +114,7 @@ export default function Reels() {
         <div className={styles.film}>
           <ul className={styles.strip} ref={strip}>
             {reels.map((reel) => (
-              <Preview key={reel.slug} reel={reel} onStart={onStart} />
+              <Preview key={reel.slug} reel={reel} />
             ))}
           </ul>
         </div>
