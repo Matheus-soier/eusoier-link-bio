@@ -269,6 +269,7 @@ function Landing() {
               <ShieldCheck size={17} aria-hidden /> Planos a partir de{" "}
               <b>R$ 9,90</b> <span>·</span> Pagamento único
             </div>
+            <div id="cofre-aviso" />
           </div>
         </div>
       </section>
