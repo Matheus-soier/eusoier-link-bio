@@ -40,7 +40,7 @@ export default function Soundtrack({ src }: { src: string }) {
       if (
         !event.target.closest("main") ||
         event.target.closest(
-          "aside, footer, dialog, a[target], a[href^='https:']",
+          "aside, footer, dialog, #reels, a[target], a[href^='https:']",
         )
       )
         return;
