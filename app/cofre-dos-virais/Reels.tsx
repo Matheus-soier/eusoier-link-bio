@@ -1,56 +1,71 @@
 "use client";
 
-import { useRef } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Film,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import styles from "./reels.module.css";
 
 const reels = [
   {
     slug: "viagem",
     name: "Viagem das amigas",
-    post: "https://www.instagram.com/reel/DheDr9eAHkZ/",
     scene:
       "Jéssica se despede com a mala na mão. O Soier lê uma mensagem no tablet e muda de expressão. Depois, aparece dirigindo.",
   },
   {
     slug: "hoje",
     name: "Hoje não dá",
-    post: "https://www.instagram.com/reel/DhedJwhAEWU/",
     scene:
       "O Soier responde ao convite dos amigos e chega de carro vermelho. A turma para pra olhar quando ele desce.",
   },
   {
     slug: "pneu",
     name: "O pneu furado",
-    post: "https://www.instagram.com/eusoier/reel/DhbmulSg2Kh/",
     scene:
       "Jesus fura o pneu do carro. O Soier sai de casa comemorando e leva as mãos à cabeça quando vê a roda.",
   },
   {
     slug: "porta",
     name: "A porta",
-    post: "https://www.instagram.com/eusoier/reel/DhbuMRoAo6j/",
     scene:
       "Jesus segura a maçaneta, chorando. O Soier bate no vidro do lado de fora do quarto de hospital.",
   },
   {
     slug: "festa",
     name: "Quem ficou",
-    post: "https://www.instagram.com/eusoier/reel/Dhb1sFDgLOY/",
     scene:
       "O Soier abre os braços na festa à beira da piscina. Um amigo o abraça e os dois comemoram com a turma.",
   },
 ];
 
-function Preview({ reel }: { reel: (typeof reels)[number] }) {
+function Preview({
+  reel,
+  listening,
+  onToggle,
+}: {
+  reel: (typeof reels)[number];
+  listening: boolean;
+  onToggle: (video: HTMLVideoElement, src: string) => void;
+}) {
   const source = `/cofre-dos-virais/${reel.slug}`;
+  const video = useRef<HTMLVideoElement>(null);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const action = listening ? "Silenciar" : "Assistir com som";
 
   return (
     <li className={styles.cell}>
-      <div className={styles.screen}>
+      <div className={styles.screen} data-listening={listening}>
         <video
+          ref={video}
+          id={`reel-${reel.slug}`}
           autoPlay
-          muted
+          muted={!listening}
           loop
           playsInline
           disablePictureInPicture
@@ -58,6 +73,11 @@ function Preview({ reel }: { reel: (typeof reels)[number] }) {
           height={960}
           poster={`${source}.webp`}
           aria-label={reel.scene}
+          onPlaying={() => setLoading(false)}
+          onWaiting={() => setLoading(true)}
+          onError={(event) => {
+            if (event.currentTarget.hasAttribute("src")) setFailed(true);
+          }}
         >
           <source
             src={`${source}.mp4`}
@@ -67,24 +87,107 @@ function Preview({ reel }: { reel: (typeof reels)[number] }) {
         </video>
         <div className={styles.caption}>
           <strong>{reel.name}</strong>
+          {failed && (
+            <span role="status">Falha ao carregar. Tente de novo.</span>
+          )}
+          <button
+            type="button"
+            className={styles.sound}
+            aria-label={`${action} — ${reel.name}`}
+            aria-controls={`reel-${reel.slug}`}
+            onClick={() => {
+              if (!video.current) return;
+              setFailed(false);
+              setLoading(!listening);
+              onToggle(video.current, `${source}-completo.mp4`);
+            }}
+          >
+            {listening ? (
+              <VolumeX size={18} aria-hidden />
+            ) : (
+              <Volume2 size={18} aria-hidden />
+            )}
+            {listening && loading ? "Carregando…" : action}
+          </button>
         </div>
       </div>
-      <a
-        href={reel.post}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Ver ${reel.name} no Instagram em nova aba`}
-      >
-        Ver no Instagram <ArrowUpRight size={15} aria-hidden />
-      </a>
     </li>
   );
 }
 
 export default function Reels() {
   const strip = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState<HTMLVideoElement | null>(null);
+
+  function silence(video: HTMLVideoElement) {
+    video.muted = true;
+    setActive((current) => (current === video ? null : current));
+  }
+
+  function toggle(video: HTMLVideoElement, src: string) {
+    if (active) {
+      silence(active);
+      if (active === video) return;
+    }
+
+    // Um toque na borda do carrossel também deve abrir a cena inteira.
+    const rect = video.getBoundingClientRect();
+    if (
+      rect.left < 0 ||
+      rect.right > window.innerWidth ||
+      rect.top < 0 ||
+      rect.bottom > window.innerHeight
+    ) {
+      video.scrollIntoView({
+        behavior: "instant",
+        block: "center",
+        inline: "nearest",
+      });
+    }
+
+    // O navegador precisa receber play() no próprio gesto, inclusive no iPhone.
+    if (video.getAttribute("src") !== src || video.error) video.src = src;
+    video.currentTime = 0;
+    video.muted = false;
+    setActive(video);
+    void video.play().catch((error: DOMException) => {
+      if (error.name !== "AbortError") silence(video);
+    });
+  }
+
+  useEffect(() => {
+    if (!active) return;
+    const video = active;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.4) silence(video);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+    function onError() {
+      silence(video);
+    }
+    video.addEventListener("error", onError);
+    function onVisibilityChange() {
+      if (document.hidden) silence(video);
+    }
+    // O som da novelinha tem prioridade sobre a trilha opcional da página.
+    const background = document.querySelector<HTMLAudioElement>(
+      "#inicio > header audio",
+    );
+    if (background) background.muted = true;
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("error", onError);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (background) background.muted = false;
+    };
+  }, [active]);
 
   function step(direction: -1 | 1) {
+    if (active) silence(active);
     const container = strip.current;
     if (!container || container.children.length < 2) return;
     const cells = Array.from(container.children) as HTMLElement[];
@@ -109,7 +212,7 @@ export default function Reels() {
         </h2>
         <div className={styles.toolbar}>
           <span>
-            <VolumeX size={16} aria-hidden /> Trechos sem áudio
+            <Film size={16} aria-hidden /> Novelinhas completas
           </span>
           <div className={styles.navigation}>
             <button
@@ -131,7 +234,12 @@ export default function Reels() {
         <div className={styles.film}>
           <ul className={styles.strip} ref={strip}>
             {reels.map((reel) => (
-              <Preview key={reel.slug} reel={reel} />
+              <Preview
+                key={reel.slug}
+                reel={reel}
+                listening={active?.id === `reel-${reel.slug}`}
+                onToggle={toggle}
+              />
             ))}
           </ul>
         </div>
