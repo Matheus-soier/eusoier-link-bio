@@ -18,6 +18,7 @@ import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import CofreFooter, { Brand, root } from "./CofreFooter";
+import { MetaPixel } from "./MetaPixel";
 import s from "./cofre.module.css";
 
 const display = Fraunces({
@@ -456,6 +457,7 @@ function Landing() {
         </div>
       </section>
       <CofreFooter />
+      <MetaPixel />
     </main>
   );
 }

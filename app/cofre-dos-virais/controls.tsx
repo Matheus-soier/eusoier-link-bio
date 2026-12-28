@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type PointerEvent,
 } from "react";
 import {
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import s from "./cofre.module.css";
 import u from "./upgrade.module.css";
+import { trackCheckout, useCheckoutSearch } from "./meta";
 
 export function Effects() {
   useEffect(() => {
@@ -185,42 +187,36 @@ export function Pay({
   upgrade?: Upgrade;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [tracking, setTracking] = useState("");
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const campaign = new URLSearchParams();
-    for (const key of [
-      "utm_source",
-      "utm_medium",
-      "utm_campaign",
-      "utm_term",
-      "utm_content",
-    ]) {
-      const val = params.get(key);
-      if (val) campaign.set(key, val.slice(0, 180));
+  const tracking = useCheckoutSearch();
+
+  function checkout(url: string, amount: number, showOffer = false) {
+    function follow(event: MouseEvent<HTMLAnchorElement>) {
+      if (event.defaultPrevented || event.altKey || event.button > 1) return;
+      const modal = dialog.current;
+      if (
+        showOffer &&
+        modal?.showModal &&
+        event.button === 0 &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey
+      ) {
+        event.preventDefault();
+        modal.showModal();
+        modal.scrollTop = 0;
+        return;
+      }
+      trackCheckout(url, amount);
     }
-    if (campaign.size) setTracking("?" + campaign.toString());
-  }, []);
+    return { href: url + tracking, onClick: follow, onAuxClick: follow };
+  }
+
   return (
     <>
       <a
         className={s.go}
-        href={href + tracking}
+        {...checkout(href, value, !!upgrade)}
         aria-haspopup={upgrade ? "dialog" : undefined}
-        onClick={(event) => {
-          const modal = dialog.current;
-          if (
-            !modal?.showModal ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey
-          )
-            return;
-          event.preventDefault();
-          modal.showModal();
-          modal.scrollTop = 0;
-        }}
       >
         Quero o {name} por {price(value)} <ArrowRight size={19} aria-hidden />
       </a>
@@ -283,12 +279,12 @@ export function Pay({
               </div>
               <a
                 className={s.go + " " + u.accept}
-                href={upgrade.href + tracking}
+                {...checkout(upgrade.href, upgrade.value)}
               >
                 Quero o Completo por {price(upgrade.value)}{" "}
                 <ArrowRight size={19} aria-hidden />
               </a>
-              <a className={u.keep} href={href + tracking}>
+              <a className={u.keep} {...checkout(href, value)}>
                 Continuar com o Básico por {price(value)}
               </a>
               <small>
