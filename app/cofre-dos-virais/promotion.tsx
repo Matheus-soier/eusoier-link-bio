@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Play, Pause, Star, Timer, ChevronDown } from "lucide-react";
+import { Play, Star, Timer, ChevronDown } from "lucide-react";
 import s from "./promotion.module.css";
 
 const highlights = [
@@ -11,13 +11,9 @@ const highlights = [
   "Por mais R$ 20, leve o kit completo",
 ];
 export function Marquee() {
-  const [paused, pause] = useState(false);
   return (
     <div className={s.band}>
-      <div
-        className={s.line}
-        style={{ animationPlayState: paused ? "paused" : "running" }}
-      >
+      <div className={s.line}>
         {Array.from({ length: 4 }, (_, index) => (
           <div aria-hidden={index !== 0} key={index}>
             {highlights.map((item) => (
@@ -29,12 +25,6 @@ export function Marquee() {
           </div>
         ))}
       </div>
-      <button
-        aria-label={paused ? "Retomar avisos" : "Pausar avisos"}
-        onClick={() => pause((p) => !p)}
-      >
-        {paused ? <Play size={13} /> : <Pause size={13} />}
-      </button>
     </div>
   );
 }
