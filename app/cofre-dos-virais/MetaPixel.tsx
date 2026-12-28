@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { saveConsent, syncPixel, useConsent, type Consent } from "./meta";
 import s from "./meta.module.css";
 
@@ -21,7 +22,6 @@ export function CookiePreferences() {
 export function MetaPixel() {
   const consent = useConsent();
   const [preferences, setPreferences] = useState(false);
-  const [atTop, setAtTop] = useState(true);
   const firstButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -43,12 +43,6 @@ export function MetaPixel() {
 
   useEffect(() => {
     if (consent !== undefined) syncPixel(consent);
-    if (consent !== null) return;
-    // Ao começar a rolar, o aviso fica no rodapé e libera a tela para os CTAs.
-    const update = () => setAtTop(window.scrollY < 32);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
   }, [consent]);
 
   function choose(value: Consent) {
@@ -59,14 +53,14 @@ export function MetaPixel() {
   }
 
   if (consent !== null && !preferences) return null;
-  return (
+  const notice = (
     <aside
       className={s.notice}
-      data-pinned={preferences || atTop}
+      data-preferences={preferences}
       aria-label="Cookies de publicidade"
     >
       <p>
-        Podemos usar cookies do Pixel da Meta para medir anúncios?{" "}
+        Usar cookies da Meta para medir anúncios?{" "}
         <a
           href="/cofre-dos-virais/politica-de-privacidade"
           target="_blank"
@@ -89,4 +83,8 @@ export function MetaPixel() {
       </div>
     </aside>
   );
+
+  // No primeiro acesso, o aviso acompanha a oferta. A revisão abre junto ao rodapé.
+  const slot = !preferences && document.getElementById("cofre-aviso");
+  return slot ? createPortal(notice, slot) : notice;
 }
