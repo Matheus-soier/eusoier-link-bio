@@ -14,16 +14,16 @@ if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
   exit 1
 fi
 base=$(cd "$(dirname "$0")/.." && pwd)
-target="$base/public/cofre-dos-virais/trilha-baixa.mp3"
+target="$base/public/cofre-dos-virais/trilha-baixa.m4a"
 if [ -e "$target" ]; then
   printf '%s\n' 'Já existe uma trilha no projeto. Preserve a versão atual antes da troca.' >&2
   exit 1
 fi
 tmp=$(mktemp -d)
-trap 'rm -f "$tmp/trilha.mp3"; rmdir "$tmp"' EXIT
+trap 'rm -f "$tmp/trilha.m4a"; rmdir "$tmp"' EXIT
 ffmpeg -nostdin -hide_banner -loglevel error -xerror -protocol_whitelist file \
   -i "$1" -map 0:a:0 -vn -map_metadata -1 -map_chapters -1 \
   -af "$filtro" \
-  -ar 44100 -ac 2 -c:a libmp3lame -b:a 128k "$tmp/trilha.mp3"
-test -s "$tmp/trilha.mp3"
-cp -n "$tmp/trilha.mp3" "$target"
+  -ar 44100 -ac 2 -c:a aac -b:a 128k -movflags +faststart "$tmp/trilha.m4a"
+test -s "$tmp/trilha.m4a"
+cp -n "$tmp/trilha.m4a" "$target"
