@@ -245,7 +245,6 @@ export default function Reels() {
         </div>
         <p className={styles.note}>
           Essas são algumas das minhas novelinhas. Os resultados variam.
-          <span>Animações inspiradas em @itskairolabs e @linkinactionig.</span>
         </p>
       </div>
     </section>
