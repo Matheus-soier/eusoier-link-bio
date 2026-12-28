@@ -1,6 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Play, Star, Timer, ChevronDown } from "lucide-react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { ArrowUp, Star, Timer, ChevronDown } from "lucide-react";
 import s from "./promotion.module.css";
 
 const highlights = [
@@ -29,56 +35,83 @@ export function Marquee() {
   );
 }
 
-const key = "cofre:desafio-48h",
-  duration = 48 * 3600;
+const key = "cofre:desafio-48h";
+const duration = 48 * 3600;
+const Clock = createContext<{ left: number; start: () => void } | null>(null);
+
 function hhmmss(left: number) {
   return [Math.floor(left / 3600), Math.floor((left % 3600) / 60), left % 60]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
 }
-export function Deadline({ compact = false }: { compact?: boolean }) {
-  const [end, setEnd] = useState(0),
-    [left, setLeft] = useState(duration);
+
+function newDeadline() {
+  const end = Date.now() + duration * 1000;
+  try {
+    localStorage.setItem(key, String(end));
+  } catch {
+    // The countdown still works for this visit if storage is blocked.
+  }
+  return end;
+}
+
+export function ChallengeClock({ children }: { children: ReactNode }) {
+  const [end, setEnd] = useState(0);
+  const [left, setLeft] = useState(duration);
+
   useEffect(() => {
-    function refresh() {
+    function restore() {
+      let saved = 0;
       try {
-        const saved = Number(localStorage.getItem(key));
-        if (saved > 0 && saved <= Date.now() + duration * 1000) setEnd(saved);
+        saved = Number(localStorage.getItem(key));
       } catch {}
+      const valid = saved > 0 && saved <= Date.now() + duration * 1000;
+      setEnd(valid ? saved : newDeadline());
     }
-    refresh();
-    window.addEventListener("storage", refresh);
-    window.addEventListener("cofre:start", refresh);
-    return () => {
-      window.removeEventListener("storage", refresh);
-      window.removeEventListener("cofre:start", refresh);
-    };
+    function sync(event: StorageEvent) {
+      if (event.key === key) restore();
+    }
+    restore();
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
+
   useEffect(() => {
     if (!end) return;
-    const tick = () =>
-      setLeft(
-        Math.min(duration, Math.max(0, Math.ceil((end - Date.now()) / 1000))),
-      );
+    let id: number;
+    function tick() {
+      const seconds = Math.ceil((end - Date.now()) / 1000);
+      setLeft(Math.min(duration, Math.max(0, seconds)));
+      if (seconds <= 0) window.clearInterval(id);
+    }
+    id = window.setInterval(tick, 1000);
     tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
+    document.addEventListener("visibilitychange", tick);
+    window.addEventListener("pageshow", tick);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+      window.removeEventListener("pageshow", tick);
+    };
   }, [end]);
+
   function start() {
-    const next = Date.now() + duration * 1000;
-    setLeft(duration);
-    setEnd(next);
-    try {
-      localStorage.setItem(key, String(next));
-    } catch {}
-    window.dispatchEvent(new Event("cofre:start"));
+    if (left === 0) setEnd(newDeadline());
   }
+
+  return <Clock.Provider value={{ left, start }}>{children}</Clock.Provider>;
+}
+
+export function Deadline({ compact = false }: { compact?: boolean }) {
+  const clock = useContext(Clock);
+  if (!clock) throw new Error("Deadline requires ChallengeClock");
+  const { left, start } = clock;
   if (compact)
     return (
       <a href="#desafio" className={s.clock}>
         <Timer size={18} aria-hidden />
         <span>
-          {end ? "Meu desafio" : "Desafio 48h"}
+          Desafio 48h
           <b>{hhmmss(left)}</b>
         </span>
         <ChevronDown size={14} aria-hidden />
@@ -91,19 +124,14 @@ export function Deadline({ compact = false }: { compact?: boolean }) {
         <strong>Desafio de 48h</strong>
       </div>
       <p>
-        No primeiro dia, crie seu personagem. No segundo, monte o Reel. O
-        relógio marca o seu desafio e não altera o preço do curso.
+        Crie seu personagem no primeiro dia e monte o Reel no segundo. A
+        contagem começa na primeira visita e não altera o preço do curso.
       </p>
       <div>
         <time>{hhmmss(left)}</time>
-        {!end || left === 0 ? (
-          <button type="button" onClick={start}>
-            {end ? "Recomeçar" : "Iniciar desafio"}{" "}
-            <Play size={13} fill="currentColor" aria-hidden />
-          </button>
-        ) : (
-          <span>Desafio em andamento</span>
-        )}
+        <a href="#planos" onClick={start}>
+          Iniciar desafio <ArrowUp size={16} aria-hidden />
+        </a>
       </div>
     </aside>
   );

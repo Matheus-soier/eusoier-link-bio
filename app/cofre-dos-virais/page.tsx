@@ -14,7 +14,7 @@ import {
 import { profile } from "@/lib/content";
 import { Compare, Effects, Pay, Sample } from "./controls";
 import { Fraunces } from "next/font/google";
-import { Marquee, Deadline } from "./promotion";
+import { ChallengeClock, Marquee, Deadline } from "./promotion";
 import t from "./tickets.module.css";
 import Reels from "./Reels";
 import s from "./cofre.module.css";
@@ -150,6 +150,14 @@ function PlansLink({ children }: { children: React.ReactNode }) {
 }
 
 export default function Cofre() {
+  return (
+    <ChallengeClock>
+      <Landing />
+    </ChallengeClock>
+  );
+}
+
+function Landing() {
   return (
     <main className={s.cofre} id="inicio">
       <Effects />
