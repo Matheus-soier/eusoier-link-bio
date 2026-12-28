@@ -35,7 +35,6 @@ export function Marquee() {
   );
 }
 
-const key = "cofre:desafio-48h";
 const duration = 48 * 3600;
 const Clock = createContext<{ left: number; start: () => void } | null>(null);
 
@@ -45,46 +44,18 @@ function hhmmss(left: number) {
     .join(":");
 }
 
-function newDeadline() {
-  const end = Date.now() + duration * 1000;
-  try {
-    localStorage.setItem(key, String(end));
-  } catch {
-    // The countdown still works for this visit if storage is blocked.
-  }
-  return end;
-}
-
 export function ChallengeClock({ children }: { children: ReactNode }) {
-  const [end, setEnd] = useState(0);
+  const [round, setRound] = useState(0);
   const [left, setLeft] = useState(duration);
 
   useEffect(() => {
-    function restore() {
-      let saved = 0;
-      try {
-        saved = Number(localStorage.getItem(key));
-      } catch {}
-      const valid = saved > 0 && saved <= Date.now() + duration * 1000;
-      setEnd(valid ? saved : newDeadline());
-    }
-    function sync(event: StorageEvent) {
-      if (event.key === key) restore();
-    }
-    restore();
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
-
-  useEffect(() => {
-    if (!end) return;
-    let id: number;
+    const end = Date.now() + duration * 1000;
+    const id = window.setInterval(tick, 1000);
     function tick() {
       const seconds = Math.ceil((end - Date.now()) / 1000);
       setLeft(Math.min(duration, Math.max(0, seconds)));
       if (seconds <= 0) window.clearInterval(id);
     }
-    id = window.setInterval(tick, 1000);
     tick();
     document.addEventListener("visibilitychange", tick);
     window.addEventListener("pageshow", tick);
@@ -93,10 +64,10 @@ export function ChallengeClock({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", tick);
       window.removeEventListener("pageshow", tick);
     };
-  }, [end]);
+  }, [round]);
 
   function start() {
-    if (left === 0) setEnd(newDeadline());
+    if (left === 0) setRound((previous) => previous + 1);
   }
 
   return <Clock.Provider value={{ left, start }}>{children}</Clock.Provider>;
@@ -125,7 +96,8 @@ export function Deadline({ compact = false }: { compact?: boolean }) {
       </div>
       <p>
         Crie seu personagem no primeiro dia e monte o Reel no segundo. A
-        contagem começa na primeira visita e não altera o preço do curso.
+        contagem recomeça a cada abertura da página e não altera o preço do
+        curso.
       </p>
       <div>
         <time>{hhmmss(left)}</time>
