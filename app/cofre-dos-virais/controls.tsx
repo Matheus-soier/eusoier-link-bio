@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import {
   ArrowRight,
   Check,
@@ -46,6 +52,40 @@ export function Compare() {
   const [split, setSplit] = useState(44);
   const touched = useRef(false);
   const photo = useRef<HTMLElement>(null);
+  const slider = useRef<HTMLInputElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  function moveDivider(event: PointerEvent<HTMLDivElement>) {
+    const { currentTarget, clientX, clientY, pointerId } = event;
+    if (!event.isPrimary || !currentTarget.hasPointerCapture(pointerId)) return;
+
+    // Wait for a tap or a horizontal gesture before changing a touch user's view.
+    if (touchStart.current) {
+      const dx = Math.abs(clientX - touchStart.current.x);
+      const dy = Math.abs(clientY - touchStart.current.y);
+      if (dy > dx && dy > 4) return;
+      if (dx < 4 && event.type === "pointermove") return;
+      touchStart.current = null;
+    }
+
+    const { left, width } = currentTarget.getBoundingClientRect();
+    const fraction = Math.max(0, Math.min(1, (clientX - left) / width));
+    setSplit(Math.round(fraction * 1000) / 10);
+  }
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    touched.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    if (event.pointerType === "touch") {
+      touchStart.current = { x: event.clientX, y: event.clientY };
+    } else {
+      touchStart.current = null;
+      slider.current?.focus({ preventScroll: true });
+      moveDivider(event);
+    }
+  }
+
   useEffect(() => {
     const element = photo.current;
     if (!element || matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -80,7 +120,12 @@ export function Compare() {
   }, []);
   return (
     <figure className={s.compare} ref={photo}>
-      <div>
+      <div
+        style={{ "--split": split + "%" } as CSSProperties}
+        onPointerDown={startDrag}
+        onPointerMove={moveDivider}
+        onPointerUp={moveDivider}
+      >
         <img
           src="/cofre-dos-virais/despertador.webp"
           loading="lazy"
@@ -90,20 +135,21 @@ export function Compare() {
           src="/cofre-dos-virais/esboco.webp"
           loading="lazy"
           alt="Esboço a lápis da mesma cena."
-          style={{ clipPath: "inset(0 " + (100 - split) + "% 0 0)" }}
         />
-        <span>Esboço</span>
-        <span>Cena 3D</span>
-        <i style={{ left: split + "%" }}>
-          <MoveHorizontal size={25} aria-hidden />
-        </i>
+        <span hidden={split < 24}>Esboço</span>
+        <span hidden={split > 76}>Cena 3D</span>
+        <i aria-hidden />
+        <MoveHorizontal aria-hidden />
         <input
+          ref={slider}
           type="range"
           aria-label="Comparar esboço e cena 3D"
+          aria-valuetext={`${Math.round(split)}% esboço, ${100 - Math.round(split)}% cena 3D`}
           min="0"
           max="100"
+          step="any"
           value={split}
-          onPointerDown={() => {
+          onFocus={() => {
             touched.current = true;
           }}
           onChange={(e) => {
@@ -112,9 +158,7 @@ export function Compare() {
           }}
         />
       </div>
-      <figcaption>
-        Arraste para comparar as duas ilustrações do treino.
-      </figcaption>
+      <figcaption>Arraste para os lados e compare as duas versões.</figcaption>
     </figure>
   );
 }
