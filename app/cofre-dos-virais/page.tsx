@@ -54,10 +54,11 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#070e1d" };
 
+const regularPrice = 29.9;
 const offers = [
   {
     name: "Completo",
-    value: 29.9,
+    value: regularPrice,
     href: "https://pay.hubla.com.br/BElbaDDHL3AdNpTBqTrA",
     desc: "Crie seu primeiro Reel e aprenda a escrever os próximos com o mesmo personagem.",
     items: [
@@ -82,6 +83,11 @@ const offers = [
   },
   {
     name: "Básico",
+    upgrade: {
+      value: 19.9,
+      regularPrice,
+      href: "https://pay.hubla.com.br/CxQt4jurGzCiyxr7NGwK",
+    },
     value: 9.9,
     href: "https://pay.hubla.com.br/jRSsTPjc4gmWpn5jtpBt",
     desc: "Faça uma história guiada do começo ao fim.",
@@ -309,7 +315,7 @@ export default function Cofre() {
           </p>
 
           <div className={t.tickets}>
-            {offers.map(({ name, value, href, desc, items }, i) => (
+            {offers.map(({ name, value, href, desc, items, upgrade }, i) => (
               <article key={name} className={i === 0 ? t.gold : t.silver}>
                 <div className={t.top}>
                   <span>
@@ -362,7 +368,12 @@ export default function Cofre() {
                   )}
                 </div>
                 <div className={t.stub}>
-                  <Pay name={name} value={value} href={href} />
+                  <Pay
+                    name={name}
+                    value={value}
+                    href={href}
+                    upgrade={upgrade}
+                  />
                   <div className={t.code} aria-hidden>
                     <i />
                     COFRE DOS VIRAIS · {i === 0 ? "OURO" : "SIMPLES"}

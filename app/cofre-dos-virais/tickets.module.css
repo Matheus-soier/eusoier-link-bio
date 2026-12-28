@@ -268,7 +268,7 @@
   flex: 1;
   opacity: 0.9;
 }
-.tickets .stub a {
+.tickets .stub > a {
   min-height: 58px;
   font-size: 18px;
   width: 100%;
@@ -280,7 +280,7 @@
   background: transparent;
   color: #192b46;
 }
-.tickets .gold .stub a {
+.tickets .gold .stub > a {
   min-height: 66px;
   background: linear-gradient(150deg, #1c4181, #081831 70%);
   color: white;
@@ -290,10 +290,10 @@
     0 6px 16px #533b092e;
   font-size: 20px;
 }
-.silver .stub a:before {
+.silver .stub > a:before {
   display: none;
 }
-.tickets .stub a:focus-visible {
+.tickets .stub > a:focus-visible {
   outline: 3px solid #375ebe;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -318,8 +318,8 @@
   .body li {
     font-size: 15px;
   }
-  .tickets .stub a,
-  .tickets .gold .stub a {
+  .tickets .stub > a,
+  .tickets .gold .stub > a {
     font-size: 16px;
     gap: 6px;
   }
@@ -389,8 +389,8 @@
   .top i {
     font-size: 9px;
   }
-  .tickets .stub a,
-  .tickets .gold .stub a {
+  .tickets .stub > a,
+  .tickets .gold .stub > a {
     font-size: 14px;
     gap: 4px;
   }
