@@ -31,8 +31,9 @@
 .notice[data-preferences="true"] {
   position: sticky;
   bottom: max(12px, env(safe-area-inset-bottom));
-  width: min(498px, calc(100% - 24px));
-  margin: 0 max(12px, 3vw) max(12px, env(safe-area-inset-bottom)) auto;
+  width: min(498px, calc(100% - 12px - var(--music-space, 12px)));
+  margin: 0 max(3vw, var(--music-space, 12px))
+    max(12px, env(safe-area-inset-bottom)) auto;
   z-index: 5;
 }
 
@@ -71,16 +72,21 @@
     margin-bottom: -52px;
   }
 }
+@media (max-width: 660px) {
+  :global(#cofre-aviso) {
+    width: 100%;
+  }
+  .notice[data-preferences="false"] {
+    max-width: calc(94.5vw - var(--music-space, 0px));
+  }
+}
 @media (max-width: 560px) {
   .notice {
     text-align: left;
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.25;
     gap: 8px;
     padding: 8px 8px 8px 11px;
-  }
-  .notice[data-preferences="true"] {
-    margin-inline: auto;
   }
   .notice button {
     min-width: 66px;
@@ -88,7 +94,7 @@
     min-height: 42px;
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 369px) {
   .notice {
     flex-direction: column;
     align-items: stretch;

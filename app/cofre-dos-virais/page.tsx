@@ -217,9 +217,9 @@ export default function Cofre() {
             <a href="#como">O curso</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
-          {hasMusic && <Soundtrack src={music} />}
         </div>
       </header>
+      {hasMusic && <Soundtrack src={music} />}
       <section className={s.hero} aria-labelledby="promessa">
         <div className={s.scene}>
           <img
