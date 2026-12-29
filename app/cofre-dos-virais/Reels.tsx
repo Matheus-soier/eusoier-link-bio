@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Film,
+  Play,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -13,6 +14,7 @@ import styles from "./reels.module.css";
 const reels = [
   {
     slug: "cachorro",
+    views: ["2,8 mi", "168 mil"],
     name: "Volta pra casa",
     scene:
       "Farofa olha das nuvens para o Soier e pede pra ser o cachorro dele de novo. Na segunda parte, Nina pergunta se a cachorrinha dela também pode voltar.",
@@ -21,30 +23,35 @@ const reels = [
   },
   {
     slug: "viagem",
+    views: ["3,3 mi"],
     name: "Viagem das amigas",
     scene:
       "Jéssica se despede com a mala na mão. O Soier lê uma mensagem no tablet e muda de expressão. Depois, aparece dirigindo.",
   },
   {
     slug: "hoje",
+    views: ["85,7 mil"],
     name: "Hoje não dá",
     scene:
       "O Soier responde ao convite dos amigos e chega de carro vermelho. A turma para pra olhar quando ele desce.",
   },
   {
     slug: "pneu",
+    views: ["2 mi"],
     name: "O pneu furado",
     scene:
       "Jesus fura o pneu do carro. O Soier sai de casa comemorando e leva as mãos à cabeça quando vê a roda.",
   },
   {
     slug: "porta",
+    views: ["585 mil"],
     name: "A porta",
     scene:
       "Jesus segura a maçaneta, chorando. O Soier bate no vidro do lado de fora do quarto de hospital.",
   },
   {
     slug: "festa",
+    views: ["179 mil"],
     name: "Quem ficou",
     scene:
       "O Soier abre os braços na festa à beira da piscina. Um amigo o abraça e os dois comemoram com a turma.",
@@ -119,10 +126,18 @@ function Preview({
             {!inPartTwo && <ChevronRight size={16} aria-hidden />}
           </button>
         )}
+        {!listening && (
+          <div className={styles.views}>
+            {reel.views.map((count, i) => (
+              <span key={i}>
+                <Play size={12} fill="currentColor" aria-hidden />
+                {partTwoAt && <b>Parte {i + 1} · </b>}
+                {count} views
+              </span>
+            ))}
+          </div>
+        )}
         <div className={styles.caption}>
-          {partTwoAt && !listening && (
-            <span className={styles.parts}>Partes 1 e 2</span>
-          )}
           <strong>{reel.name}</strong>
           {failed && (
             <span role="status">Falha ao carregar. Tente de novo.</span>
@@ -299,7 +314,8 @@ export default function Reels() {
           </ul>
         </div>
         <p className={styles.note}>
-          Esses números são do meu perfil. O alcance varia de vídeo pra vídeo.
+          Os resultados acima são do meu perfil. As views de cada Reel são
+          acumuladas até 29/12/2026, conforme o Instagram.
         </p>
       </div>
     </section>
