@@ -9,13 +9,15 @@ import {
   X,
   ChevronDown,
   Clapperboard,
-  LockKeyhole,
+  BookOpen,
+  UserRound,
+  Send,
   ShieldCheck,
 } from "lucide-react";
 import { profile } from "@/lib/content";
 import { Compare, Effects, Pay, Sample } from "./controls";
 import { Fraunces } from "next/font/google";
-import { ChallengeClock, Marquee, Deadline } from "./promotion";
+import { Marquee } from "./promotion";
 import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
@@ -30,9 +32,10 @@ const display = Fraunces({
   variable: "--ticket-display",
 });
 const url = profile.url + root;
-const title = "Cofre dos Virais | Novelinhas 3D • Matheus Soier";
+const title =
+  "Cofre dos Virais | Ganhe dinheiro com novelinhas 3D feitas com IA";
 const description =
-  "Aprenda com Matheus Soier a criar sua primeira novelinha 3D e seja o personagem dos seus próprios Reels. Planos a partir de R$ 9,90.";
+  "Aprenda com Matheus Soier a criar e postar novelinhas 3D com IA, sem aparecer e sem saber desenhar. Conheça 5 jeitos de ganhar dinheiro com elas.";
 const images = [
   {
     url: url + "/novelinha-3d.jpg",
@@ -64,16 +67,14 @@ const offers = [
     name: "Completo",
     value: regularPrice,
     href: "https://pay.hubla.com.br/BElbaDDHL3AdNpTBqTrA",
-    desc: "Crie seu primeiro episódio e tenha ideias pra continuar a série.",
+    desc: "Crie, poste e ganhe dinheiro.",
     items: [
-      [
-        "Tudo do Curso Básico",
-        "com os arquivos editáveis e o treino de 30 segundos.",
-      ],
-      ["3 ideias de episódio", "pensadas pra sua história."],
-      ["5 modelos de história", "pra variar os próximos episódios."],
-      ["12 soluções", "pros problemas mais comuns nas suas cenas."],
-      ["Controle de custos", "pra planejar quanto gastar em cada episódio."],
+      ["25 aulas", "em 9 módulos, com tudo do Básico."],
+      ["Módulo Ganhar Dinheiro", "com 5 caminhos e um plano de 30 dias."],
+      ["Mensagens prontas", "pra falar com clientes e marcas."],
+      ["5 modelos de história", "pra criar novos episódios."],
+      ["Análise de cinco vídeos meus", "pra entender o que prende a atenção."],
+      ["Kit pra produzir mais rápido", "com IA."],
     ],
   },
   {
@@ -85,39 +86,57 @@ const offers = [
     },
     value: 9.9,
     href: "https://pay.hubla.com.br/jRSsTPjc4gmWpn5jtpBt",
-    desc: "Faça sua primeira novelinha com um exemplo do começo ao fim.",
+    desc: "Crie a sua primeira novelinha.",
     items: [
-      ["Guia interativo", "pra começar do zero e acompanhar seu progresso."],
-      ["Material do personagem", "pra deixar a novelinha com a sua cara."],
-      ["Arquivos editáveis", "pra adaptar à sua história."],
-      ["O Despertador", "seu episódio de treino de 30 segundos."],
+      ["13 aulas", "da ideia ao vídeo postado."],
+      ["O Despertador", "pronto pra treinar em um episódio de 30 segundos."],
+      ["Seu personagem 3D", "a partir das suas fotos."],
     ],
   },
 ];
+
+const incomeIdeas = [
+  ["Cobre por vídeo.", "Você cria, o cliente paga."],
+  ["Feche com marcas.", "A marca paga pra entrar na sua história."],
+  [
+    "Venda o que você já faz.",
+    "Seu personagem atrai e o seu perfil fecha a venda.",
+  ],
+  ["Ensine.", "Oficina, mentoria ou produto digital."],
+  ["Monte sua agência.", "Vários clientes, uma rotina pronta."],
+];
+
+const steps = [
+  { title: "Escolha a história", icon: BookOpen },
+  { title: "Vire personagem", icon: UserRound },
+  { title: "Dê vida", icon: Clapperboard },
+  { title: "Poste.", icon: Send },
+];
+
 const questions = [
   [
-    "Preciso gravar meu rosto ou saber desenhar?",
-    "Não. Você pode ser o personagem da sua novelinha sem aparecer na câmera e sem ter experiência com desenho.",
+    "Preciso aparecer ou saber desenhar?",
+    "Não. Você pode virar personagem da sua novelinha sem aparecer na câmera e sem ter experiência com desenho.",
+  ],
+  [
+    "Nunca mexi com IA. Consigo acompanhar?",
+    "Sim. As aulas começam do zero. Você já tem uma história pronta pra treinar, O Despertador, e pode seguir o passo a passo até postar seu primeiro vídeo.",
+  ],
+  [
+    "Qual plano eu escolho?",
+    "No Básico, as 13 aulas te levam da ideia ao vídeo postado. O Completo tem 25 aulas no total e inclui o módulo Ganhar Dinheiro, com mensagens pra abordar clientes e marcas, um modelo de acordo e um plano de 30 dias.",
   ],
   [
     "O que eu recebo depois da compra?",
-    "Assim que o pagamento for aprovado, você recebe acesso à área de membros. Lá você assiste à aula em vídeo e baixa o guia interativo e os arquivos editáveis do seu plano.",
+    "Assim que o pagamento for aprovado, você recebe acesso à área de membros. Lá você assiste às aulas em vídeo e baixa os materiais do seu plano.",
   ],
   [
-    "Posso usar o material em outras histórias?",
-    "Pode. O Despertador é o episódio de treino. Depois, você pode adaptar os materiais do curso e publicar histórias suas.",
+    "Tenho garantia de ganhar dinheiro ou de ter as mesmas views?",
+    "Não. Os números que mostro são do meu perfil, que já tinha público. O alcance varia de vídeo pra vídeo. A renda depende das vendas que você fizer. Pra receber por visualizações, você precisa cumprir as regras da plataforma.",
   ],
   [
     "Tem algum custo além do curso?",
     "Sim. Os créditos de geração de IA são pagos à parte nos dois planos. O valor varia conforme o uso. O curso tem pagamento único.",
-  ],
-  [
-    "Qual plano faz mais sentido pra mim?",
-    "Se você quer experimentar o formato com um episódio de 30 segundos, o Básico já inclui o treino inteiro. Se a ideia é publicar uma série, o Completo traz também ideias pra novos episódios, modelos de história, soluções pra problemas comuns e controle de custos.",
-  ],
-  [
-    "Tem garantia de visualizações?",
-    "Não. Esses números são dos meus Reels e eu já tinha público quando publiquei. O alcance de cada vídeo varia.",
   ],
 ];
 
@@ -182,14 +201,6 @@ function Guarantee() {
 }
 
 export default function Cofre() {
-  return (
-    <ChallengeClock>
-      <Landing />
-    </ChallengeClock>
-  );
-}
-
-function Landing() {
   // Só exibe o controle quando o build contém a trilha preparada em volume baixo.
   const music = root + "/trilha-baixa.m4a";
   const hasMusic = existsSync(join(process.cwd(), "public", music));
@@ -202,11 +213,11 @@ function Landing() {
           <Brand />
           <nav aria-label="Nesta página">
             <a href="#reels">Os Reels</a>
+            <a href="#dinheiro">Como ganhar</a>
             <a href="#como">O curso</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
           {hasMusic && <Soundtrack src={music} />}
-          <Deadline compact />
         </div>
       </header>
       <section className={s.hero} aria-labelledby="promessa">
@@ -237,11 +248,10 @@ function Landing() {
               <Clapperboard size={18} aria-hidden /> Por Matheus Soier
             </p>
             <h1 id="promessa">
-              Sua história <br />
-              pode virar uma
-              <br />
+              Ganhe dinheiro <br />
+              com novelinhas <br />
               <em>
-                novelinha 3D.
+                3D feitas com IA.
                 <svg viewBox="0 0 400 25" fill="none" aria-hidden>
                   <path
                     d="M4 18Q154 -3 392 11Q333 11 276 19"
@@ -254,91 +264,95 @@ function Landing() {
               </em>
             </h1>
             <p className={s.intro}>
-              Eu virei personagem dos meus próprios Reels. No Cofre, eu te
-              ensino a criar o seu e estrelar uma história sem aparecer na
-              câmera.
+              Eu fiz mais de 10 milhões de views em 24 horas com elas. No Cofre,
+              eu te mostro como criar a sua, postar e transformar view em
+              dinheiro. Sem aparecer e sem saber desenhar.
             </p>
             <div className={s.actions}>
-              <PlansLink>Quero abrir o cofre</PlansLink>
+              <PlansLink>Quero ganhar com novelinhas</PlansLink>
               <Sample />
             </div>
             <div className={s.priceLine}>
-              <ShieldCheck size={17} aria-hidden /> Planos a partir de{" "}
-              <b>R$ 9,90</b> <span>·</span> Pagamento único
+              <ShieldCheck size={17} aria-hidden />
+              <span>
+                Acesso imediato · Pagamento&nbsp;único · 7&nbsp;dias
+                de&nbsp;garantia
+              </span>
             </div>
             <div id="cofre-aviso" />
           </div>
         </div>
       </section>
       <Reels />
+      <section className={s.inside} id="dinheiro">
+        <div className={s.width} data-enter="">
+          <div className={s.turn}>
+            <h2>
+              Você assiste novelinha todo dia.{" "}
+              <em>Agora pode ganhar com ela.</em>
+            </h2>
+            <div className={s.poster}>
+              <img
+                src={root + "/diretor.webp"}
+                loading="lazy"
+                width={1122}
+                height={1402}
+                alt="SOIER no estúdio com o personagem de O Despertador."
+              />
+            </div>
+          </div>
+          <div>
+            <h2 className={s.incomeTitle}>
+              <em>5 jeitos</em> de transformar novelinha em dinheiro.
+            </h2>
+            <ol>
+              {incomeIdeas.map(([heading, copy]) => (
+                <li key={heading}>
+                  <h3>{heading}</h3>
+                  <p>{copy}</p>
+                </li>
+              ))}
+            </ol>
+            <p className={s.platforms}>
+              E ainda tem as plataformas que pagam por visualização.
+            </p>
+            <PlansLink>Quero começar a ganhar</PlansLink>
+          </div>
+        </div>
+      </section>
       <section className={s.demo} id="como">
         <div className={s.width} data-enter="">
-          <div>
+          <div id="guia">
             <p className={s.label}>
-              <Clapperboard size={18} aria-hidden /> Episódio de treino
+              <Clapperboard size={18} aria-hidden /> Como funciona
             </p>
             <h2>
-              Por que a mãe desligou <em>o despertador?</em>
+              Do zero ao vídeo postado <em>em 4 passos.</em>
             </h2>
             <p>
-              Ela entra no quarto de madrugada, desliga o alarme do filho e pede
-              desculpa. Quando ele acorda, já são dez da manhã.
+              Em menos de 1 hora de aula, você já sabe como criar a sua
+              primeira.
             </p>
+            <ol className={s.steps}>
+              {steps.map(({ title, icon: Icon }, index) => (
+                <li key={title}>
+                  <Icon size={25} aria-hidden />
+                  {title}
+                  {index < steps.length - 1 && (
+                    <ArrowRight className={s.nextStep} size={16} aria-hidden />
+                  )}
+                </li>
+              ))}
+            </ol>
             <p>
-              O que ela sabia que ele ainda não sabia? Você descobre a resposta
-              em “O Despertador”, o episódio de 30 segundos que vai criar no seu
-              primeiro treino.
+              Sem ideia pra começar? <strong>O Despertador</strong> já vem com a
+              história pronta pra você treinar.
             </p>
-            <a className={s.textLink} href="#guia">
-              O que vem no Cofre <ChevronDown size={18} aria-hidden />
+            <a className={s.textLink} href="#planos">
+              Escolher meu ingresso <ChevronDown size={18} aria-hidden />
             </a>
           </div>
           <Compare />
-        </div>
-      </section>
-      <section className={s.inside} id="guia">
-        <div className={s.width} data-enter="">
-          <div className={s.poster}>
-            <img
-              src={root + "/diretor.webp"}
-              loading="lazy"
-              width={1122}
-              height={1402}
-              alt="SOIER no estúdio com o personagem de O Despertador."
-            />
-          </div>
-          <div>
-            <p className={s.label}>
-              <LockKeyhole size={16} aria-hidden /> Dentro do cofre
-            </p>
-            <h2>
-              O que você vai <em>criar.</em>
-            </h2>
-            <ol>
-              <li>
-                <h3>Um personagem com a sua cara</h3>
-                <p>
-                  O boné azul e a corrente SOIER me entregam. Qual detalhe faria
-                  seus amigos te reconhecerem de cara?
-                </p>
-              </li>
-              <li>
-                <h3>Um episódio pra praticar</h3>
-                <p>
-                  Ainda sem ideia pro primeiro vídeo? Você já começa com a
-                  história do despertador, do início até o desfecho.
-                </p>
-              </li>
-              <li>
-                <h3>Histórias que só você viveu</h3>
-                <p>
-                  Sabe aquela viagem que deu tudo errado e hoje você conta dando
-                  risada? Ela pode virar seu próximo Reel.
-                </p>
-              </li>
-            </ol>
-            <PlansLink>Escolher meu plano</PlansLink>
-          </div>
         </div>
       </section>
       <section className={[s.plans, display.variable].join(" ")} id="planos">
@@ -355,8 +369,8 @@ function Landing() {
             Escolha seu <em>ingresso.</em>
           </h2>
           <p>
-            Pagamento único. Aula em vídeo na área de membros, guia interativo e
-            arquivos pra baixar.
+            Pagamento único. Acesso imediato às aulas em vídeo e aos arquivos do
+            seu plano.
           </p>
 
           <div className={t.tickets}>
@@ -398,16 +412,15 @@ function Landing() {
                     <div className={t.excluded}>
                       <X size={17} aria-hidden />{" "}
                       <span>
-                        As ideias de episódio, os 5 modelos, as 12 soluções e o
-                        controle de custos são exclusivos do Completo.
+                        Sem o módulo <strong>Ganhar Dinheiro</strong>.
                       </span>
                     </div>
                   ) : (
                     <div className={t.bonus}>
                       <Star size={18} fill="currentColor" aria-hidden />
                       <span>
-                        <b>Só R$ 20 a mais</b> pra levar os 4 extras do
-                        Completo.
+                        <b>12 aulas a mais que no Básico</b> e um modelo de
+                        acordo pra fechar com o cliente.
                       </span>
                     </div>
                   )}
@@ -434,7 +447,6 @@ function Landing() {
       </section>
       <div className={s.width}>
         <Guarantee />
-        <Deadline />
       </div>
       <section className={s.faq} id="duvidas">
         <div className={s.width}>
@@ -452,6 +464,15 @@ function Landing() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+      <section className={s.closing}>
+        <div className={s.width} data-enter="">
+          <h2>
+            Sua primeira novelinha pode estar no ar <em>ainda esta semana.</em>
+          </h2>
+          <PlansLink>Quero ganhar com novelinhas</PlansLink>
+          <p>Resultados variam de pessoa para pessoa.</p>
         </div>
       </section>
       <CofreFooter />

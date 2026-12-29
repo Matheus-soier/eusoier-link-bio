@@ -241,7 +241,7 @@
 }
 .hero h1 {
   font-weight: 850;
-  font-size: clamp(60px, 5.8vw, 88px);
+  font-size: clamp(56px, 5.25vw, 80px);
   line-height: 1.01;
   letter-spacing: -0.067em;
   margin: 24px 0 33px;
@@ -260,7 +260,7 @@
 }
 .hero em svg {
   position: absolute;
-  bottom: -0.19em;
+  bottom: -0.308em;
   left: -1%;
   width: 98%;
   color: var(--gold);
@@ -281,6 +281,7 @@
 .intro,
 .demo p:not(.label),
 .inside li p,
+.platforms,
 .plans > .width > p,
 .faq p {
   font-size: clamp(17px, 1.38vw, 20px);
@@ -289,7 +290,7 @@
   letter-spacing: -0.015em;
 }
 .intro {
-  max-width: min(460px, 40vw);
+  max-width: min(495px, 41vw);
   color: #e3e8f3;
   text-wrap: pretty;
 }
@@ -364,11 +365,8 @@
   font-size: 14px;
   color: #cad2e0;
 }
-.priceLine b {
-  color: #fff;
-}
 .priceLine span {
-  margin: 0 3px;
+  text-wrap: balance;
 }
 .priceLine svg,
 .notice svg {
@@ -400,6 +398,7 @@
 .demo h2,
 .inside h2,
 .faq h2,
+.closing h2,
 .plans h2 {
   font-size: clamp(44px, 4.3vw, 67px);
   font-weight: 810;
@@ -411,9 +410,82 @@
 .inside h2 {
   margin: 22px 0 29px;
 }
-.demo p + p {
-  margin-top: 14px;
+.steps {
+  container-type: inline-size;
+  margin-block: 27px;
+  display: grid;
+  grid-template-columns: 1.15fr 1.2fr 0.8fr 0.75fr;
 }
+.steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 2px;
+  font-size: clamp(13px, 4.45cqi, 17px);
+  font-weight: 710;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.steps svg {
+  color: var(--gold);
+}
+.steps .nextStep {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  color: var(--soft);
+}
+.demo strong {
+  color: var(--white);
+}
+.inside {
+  padding-top: clamp(42px, 5vw, 78px);
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 26% 55%, #12284a, transparent 59%);
+}
+.turn {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+.turn h2 {
+  margin: 0;
+  font-size: clamp(36px, 3.45vw, 53px);
+}
+.turn em {
+  display: block;
+}
+.inside .poster {
+  width: 86%;
+}
+.inside h2.incomeTitle {
+  margin-top: 0;
+  font-size: clamp(36px, 3.6vw, 54px);
+}
+.platforms {
+  text-wrap: pretty;
+}
+.closing {
+  background: radial-gradient(ellipse at 50% 95%, #1a3966, #0a182f 80%);
+  padding-block: clamp(64px, 8vw, 115px);
+  text-align: center;
+}
+.closing h2 {
+  max-width: 24ch;
+  margin: 0 auto;
+}
+.closing .go {
+  margin: 32px auto 22px;
+}
+.closing p {
+  color: var(--soft);
+  font-size: 14px;
+}
+
 .textLink {
   width: fit-content;
   gap: 9px;
@@ -758,7 +830,7 @@
     max-width: 45vw;
   }
   .hero h1 {
-    font-size: 6.15vw;
+    font-size: 5.6vw;
   }
   .hero {
     min-height: 580px;
@@ -901,16 +973,13 @@
     display: none;
   }
   .priceLine {
-    font-size: 13px;
+    font-size: clamp(11px, 3.35vw, 14px);
     letter-spacing: -0.015em;
     justify-content: center;
     flex-wrap: wrap;
   }
   .priceLine svg {
-    width: 15px;
-  }
-  .priceLine span {
-    margin: 0;
+    display: none;
   }
   .demo,
   .inside,
@@ -920,6 +989,8 @@
   }
   .demo h2,
   .inside h2,
+  .inside h2.incomeTitle,
+  .closing h2,
   .plans h2,
   .faq h2 {
     font-size: clamp(36px, 9vw, 47px);
@@ -927,6 +998,14 @@
   .demo h2,
   .inside h2 {
     margin: 14px 0 21px;
+  }
+  .turn h2 {
+    text-align: center;
+    margin: 0;
+    font-size: clamp(29px, 7.6vw, 42px);
+  }
+  .turn em {
+    margin-top: 5px;
   }
   .inside h3 {
     font-size: 20px;
@@ -991,9 +1070,15 @@
   }
 }
 @media (max-width: 375px) {
+  .actions .go,
+  .closing .go {
+    font-size: 16px;
+    gap: 8px;
+    padding-inline: 9px;
+  }
   .priceLine {
-    gap: 4px;
-    font-size: 12px;
+    font-size: clamp(11px, 3.38vw, 12.5px);
+    letter-spacing: -0.025em;
   }
   .brand {
     font-size: 17px;

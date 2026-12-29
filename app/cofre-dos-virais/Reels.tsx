@@ -215,8 +215,18 @@ export default function Reels() {
     <section id="reels" className={styles.reels} aria-labelledby="titulo-reels">
       <div className={styles.inner}>
         <h2 id="titulo-reels">
-          <span>+10 milhões</span> de views em 24h.
+          <span>
+            <em>+10 milhões</em> de views.
+          </span>{" "}
+          <span>
+            <em>+15 mil</em> seguidores.
+          </span>{" "}
+          <span>Em 24 horas.</span>
         </h2>
+        <p className={styles.intro}>
+          Esses são alguns dos vídeos. Feitos com IA, do jeito que eu te ensino
+          no Cofre.
+        </p>
         <div className={styles.toolbar}>
           <span>
             <Film size={16} aria-hidden /> Novelinhas completas
@@ -251,7 +261,7 @@ export default function Reels() {
           </ul>
         </div>
         <p className={styles.note}>
-          Essas são algumas das minhas novelinhas. Os resultados variam.
+          Esses números são do meu perfil. O alcance varia de vídeo pra vídeo.
         </p>
       </div>
     </section>

@@ -26,22 +26,23 @@ export default function Terms() {
               </p>
               <ul>
                 <li>
-                  <strong>Curso Básico.</strong> Guia interativo, material de
-                  apoio para o personagem, modelos editáveis e o exercício “O
-                  Despertador”, uma história de 30 segundos.
+                  <strong>Curso Básico.</strong> 13 aulas sobre a criação e a
+                  publicação da primeira novelinha, material de apoio para o
+                  personagem e o exercício “O Despertador”, uma história de 30
+                  segundos.
                 </li>
                 <li>
-                  <strong>Curso Completo.</strong> Todo o Básico, mais material
-                  para desenvolver três ideias de episódio, cinco modelos de
-                  história, doze soluções para problemas comuns e recursos para
-                  o controle de custos.
+                  <strong>Curso Completo.</strong> 25 aulas no total. Inclui o
+                  Básico, o módulo Ganhar Dinheiro, mensagens prontas, cinco
+                  modelos de história, a análise de cinco vídeos de Matheus
+                  Soier e um kit de produção.
                 </li>
               </ul>
               <p>
-                O curso inclui uma aula em vídeo na área de membros e os
-                materiais do plano escolhido. As cenas e os Reels da página são
-                exemplos. A compra não inclui a produção de um vídeo sob
-                encomenda, assinaturas de terceiros ou créditos de IA.
+                O curso inclui aulas em vídeo na área de membros e os materiais
+                do plano escolhido. As cenas e os Reels da página são exemplos.
+                A compra não inclui a produção de um vídeo sob encomenda,
+                assinaturas de terceiros ou créditos de IA.
               </p>
             </>
           ),
@@ -74,8 +75,8 @@ export default function Terms() {
             <>
               <p>
                 Após a confirmação do pagamento, entre na área de membros da
-                Hubla com o e-mail usado na compra. Você pode assistir à aula em
-                vídeo ali mesmo. Para acessar o guia, baixe o arquivo ZIP do
+                Hubla com o e-mail usado na compra. Você pode assistir às aulas
+                em vídeo ali mesmo. Para acessar o guia, baixe o arquivo ZIP do
                 plano escolhido, extraia o conteúdo e abra{" "}
                 <strong>Abrir-guia.html</strong> no navegador.
               </p>
@@ -83,11 +84,6 @@ export default function Terms() {
                 Se o celular mostrar apenas uma prévia, use os arquivos de texto
                 do pacote ou abra o guia em um computador. Salve uma cópia dos
                 pedidos personalizados antes de fechar o guia.
-              </p>
-              <p>
-                O desafio de 48 horas é uma proposta de exercício. O relógio
-                recomeça a cada abertura da página e não altera o preço, a
-                duração do acesso ou o prazo de reembolso.
               </p>
             </>
           ),

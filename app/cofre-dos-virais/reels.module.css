@@ -18,19 +18,27 @@
 }
 
 .reels h2 {
-  max-width: 26ch;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  font-weight: 750;
-  line-height: 1.06;
+  font-size: clamp(1.7rem, 4.35vw, 3.45rem);
+  font-weight: 780;
+  line-height: 1.08;
   letter-spacing: -0.055em;
-  text-wrap: balance;
 }
 
 .reels h2 span {
-  color: var(--gold);
-  white-space: nowrap;
+  display: inline-block;
+}
+.reels h2 span:last-child {
+  display: block;
+}
+.intro {
+  color: var(--subtle);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.45;
+  text-align: center;
+  margin: 16px auto 0;
+  text-wrap: balance;
 }
 
 .toolbar,
@@ -199,6 +207,7 @@
 
 @media (width < 1120px) {
   .reels h2,
+  .intro,
   .note {
     text-align: left;
     margin-inline: 0;
@@ -236,7 +245,10 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 665px) {
+  .reels h2 {
+    font-size: clamp(26px, 8.5vw, 40px);
+  }
   .reels h2 span {
     display: block;
   }
