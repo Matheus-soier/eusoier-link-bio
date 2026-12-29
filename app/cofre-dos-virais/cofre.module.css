@@ -841,10 +841,6 @@
 .finePrint p {
   text-wrap: balance;
 }
-.finePrint button {
-  flex-shrink: 0;
-  color: var(--soft);
-}
 @media (max-width: 980px) {
   .company strong + span {
     display: block;

@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
   type PointerEvent,
@@ -17,7 +18,7 @@ import {
 } from "lucide-react";
 import s from "./cofre.module.css";
 import u from "./upgrade.module.css";
-import { trackCheckout, useCheckoutSearch } from "./meta";
+import { checkoutUrl, subscribeCampaign, trackCheckout } from "./meta";
 
 export function Effects() {
   useEffect(() => {
@@ -259,7 +260,11 @@ export function Pay({
   upgrade?: Upgrade;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const tracking = useCheckoutSearch();
+  const search = useSyncExternalStore(
+    subscribeCampaign,
+    () => window.location.search,
+    () => "",
+  );
 
   function checkout(url: string, amount: number, showOffer = false) {
     function follow(event: MouseEvent<HTMLAnchorElement>) {
@@ -280,7 +285,11 @@ export function Pay({
       }
       trackCheckout(url, amount);
     }
-    return { href: url + tracking, onClick: follow, onAuxClick: follow };
+    return {
+      href: checkoutUrl(url, search),
+      onClick: follow,
+      onAuxClick: follow,
+    };
   }
 
   return (

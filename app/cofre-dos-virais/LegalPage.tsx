@@ -46,6 +46,7 @@ export default function LegalPage({
   intro: ReactNode;
   chapters: Chapter[];
 }) {
+  const updatedDay = current === "privacy" ? 29 : 28;
   return (
     <div className={s.cofre} id="inicio">
       <header className={styles.header}>
@@ -61,8 +62,8 @@ export default function LegalPage({
           <div className={styles.intro}>
             <p className={styles.date}>
               <CalendarDays size={15} aria-hidden />
-              <time dateTime="2026-12-28">
-                Atualizado em 28 de dezembro de 2026
+              <time dateTime={`2026-12-${updatedDay}`}>
+                Atualizado em {updatedDay} de dezembro de 2026
               </time>
             </p>
             <h1>{documents[current].title}</h1>

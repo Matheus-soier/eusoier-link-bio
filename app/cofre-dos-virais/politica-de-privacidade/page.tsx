@@ -1,5 +1,5 @@
 import LegalPage, { legalMetadata } from "../LegalPage";
-import { company, Contact, documents, root } from "../CofreFooter";
+import { company, Contact, documents } from "../CofreFooter";
 
 export { viewport } from "../LegalPage";
 
@@ -50,27 +50,25 @@ export default function Privacy() {
                 contagem.
               </p>
               <p>
-                Se você chegar por um link de campanha, parâmetros de origem,
-                meio, campanha, termo e conteúdo (UTMs) podem seguir no link de
-                pagamento. Eles ajudam a identificar de onde vieram as vendas.
+                Se você chegar por um link de campanha, os parâmetros de origem
+                (UTMs) e o identificador do clique no anúncio (
+                <code>fbclid</code>), quando presentes, seguem no link para o
+                pagamento na Hubla. Eles ajudam a identificar a origem das
+                vendas.
               </p>
               <p>
-                Só com seu consentimento ativamos o Pixel da Meta na página de
-                vendas para medir o desempenho dos anúncios. A Meta pode receber
-                o endereço da página, o IP, informações do navegador, a visita,
-                a visualização do produto e o clique para ir ao pagamento, com o
-                código da oferta, o valor e a moeda. O pixel pode gravar cookies
-                como <code>_fbp</code> e <code>_fbc</code>. Se você aceitar, o
-                identificador de clique do anúncio (<code>fbclid</code>) também
-                pode seguir no link para o pagamento.
+                Ao abrir a página de vendas, o Pixel da Meta é ativado
+                automaticamente para medir o desempenho dos anúncios. A Meta
+                pode receber o endereço da página, o IP, informações do
+                navegador, a visita, a visualização do produto e o clique para
+                ir ao pagamento, com o código da oferta, o valor e a moeda.
               </p>
               <p>
-                Você pode recusar e continuar a compra. Guardamos sua escolha no
-                armazenamento local deste navegador, quando disponível. Para
-                mudar de ideia ou retirar o consentimento, use{" "}
-                <a href={root + "#cookies"}>Preferências de cookies</a> no
-                rodapé da página de vendas. Se limpar os dados do site ou mudar
-                de navegador, pode ser necessário escolher de novo.
+                O Pixel pode gravar o cookie <code>_fbp</code> para identificar
+                o navegador e o <code>_fbc</code> para associar a visita ao
+                clique em um anúncio. O aviso na página é informativo. As
+                escolhas do banner anterior não controlam mais o Pixel. Você
+                pode bloquear ou apagar cookies nas configurações do navegador.
               </p>
             </>
           ),
@@ -89,8 +87,7 @@ export default function Privacy() {
               </p>
               <p>
                 O pagamento acontece no ambiente da Hubla, que tem suas próprias
-                configurações de rastreamento. A escolha de cookies da página de
-                vendas vale apenas para ela. Para medir os anúncios, a
+                configurações de rastreamento. Para medir os anúncios, a
                 integração da Hubla com a Meta pode enviar dados de navegação,
                 identificadores e eventos como início do preenchimento e compra
                 aprovada, incluindo valor e moeda. Consulte as políticas da{" "}
