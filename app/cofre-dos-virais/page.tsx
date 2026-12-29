@@ -23,6 +23,7 @@ import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import Grade from "./Grade";
+import Depoimentos from "./Depoimentos";
 import CofreFooter, { Brand, root } from "./CofreFooter";
 import { MetaPixel } from "./MetaPixel";
 import Soundtrack from "./Soundtrack";
@@ -394,6 +395,7 @@ export default function Cofre() {
         </a>
       </section>
       <Grade />
+      <Depoimentos />
       <section className={[s.plans, display.variable].join(" ")} id="planos">
         <div className={s.width}>
           <img
