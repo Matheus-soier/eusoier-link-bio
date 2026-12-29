@@ -24,8 +24,9 @@ import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import Grade from "./Grade";
 import Depoimentos from "./Depoimentos";
-import CofreFooter, { Brand, root } from "./CofreFooter";
+import CofreFooter, { Brand, documents, root } from "./CofreFooter";
 import { MetaPixel } from "./MetaPixel";
+import meta from "./meta.module.css";
 import Soundtrack from "./Soundtrack";
 import s from "./cofre.module.css";
 
@@ -233,6 +234,7 @@ export default function Cofre() {
   const hasMusic = existsSync(join(process.cwd(), "public", music));
   return (
     <main className={s.cofre} id="inicio">
+      <MetaPixel value={regularPrice} />
       <Effects />
       <header className={s.header}>
         <Marquee />
@@ -303,7 +305,18 @@ export default function Cofre() {
             <a className={s.sample} href="#reels">
               Ver os vídeos <ArrowDown size={19} aria-hidden />
             </a>
-            <div id="cofre-aviso" />
+            <aside className={meta.notice} aria-label="Cookies de publicidade">
+              <p>
+                Usamos o Pixel da Meta e cookies para medir anúncios.{" "}
+                <a
+                  href={documents.privacy.path + "#visita"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Privacidade
+                </a>
+              </p>
+            </aside>
           </div>
         </div>
       </section>
@@ -517,7 +530,6 @@ export default function Cofre() {
         </div>
       </section>
       <CofreFooter />
-      <MetaPixel />
     </main>
   );
 }
