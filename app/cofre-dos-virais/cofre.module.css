@@ -89,51 +89,65 @@
   font-weight: 550;
   color: #e3e8f6;
 }
-.header .width:has(.music) nav {
-  margin-inline: auto;
+/* O botão fica fora do cabeçalho e respeita as áreas seguras do celular. */
+.cofre:has(.music) {
+  --music-size: 52px;
+  --music-right: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
+  --music-bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom));
+  --music-space: calc(var(--music-right) + var(--music-size) + 12px);
 }
 .music {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 14px;
-  min-width: 44px;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--white);
-  background: #ffffff0a;
-  border: 1px solid #ffffff30;
-  border-radius: 50px;
-}
-.music[data-playing="true"],
-.music:hover {
-  background: #ffc44a10;
-  border-color: #ffc44a70;
+  position: fixed;
+  right: var(--music-right);
+  bottom: var(--music-bottom);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: var(--music-size);
+  height: var(--music-size);
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: #0b1a32;
   color: var(--gold);
+  box-shadow:
+    0 4px 18px #01091a70,
+    0 0 0 1px #07132990;
 }
-@media (max-width: 1024px) {
-  .music {
-    padding: 0;
-  }
-  .music span {
-    display: none;
-  }
+.music span {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #0b1a32;
+  color: var(--deep);
+  background: var(--gold);
+}
+.music[data-playing="true"] {
+  background: linear-gradient(#ffdc76, #ffb62e);
+  color: var(--deep);
+  border-color: #ffe5a0;
+}
+.music[data-playing="true"] span {
+  background: #0b1a32;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.music:hover {
+  filter: brightness(1.12);
+}
+.music:active {
+  scale: 0.96;
+}
+.cofre:has(.music) .footer {
+  padding-bottom: calc(var(--music-bottom) + var(--music-size) + 12px);
 }
 @media (max-width: 820px) {
-  .header .width:has(.music) .brand {
-    margin-right: auto;
-  }
-}
-@media (max-width: 359px) {
-  .header .width:has(.music) .brand {
-    font-size: 16px;
-    gap: 4px;
-  }
-  .header .width:has(.music) .brand img {
-    width: 32px;
+  .header .width {
+    justify-content: center;
   }
 }
 .header nav a,
@@ -1119,6 +1133,37 @@
   }
   .actions {
     margin-top: 13px;
+  }
+}
+@media (max-width: 730px) and (orientation: portrait) {
+  /* Deixe o fim da oferta visível acima do controle em telas mais baixas. */
+  .cofre:has(.music) .scene {
+    max-height: max(210px, calc(100svh - 550px - env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 560px) and (max-height: 770px) and (orientation: portrait) {
+  /* Em telas curtas o controle fica ao lado do CTA, em vez de sobre a seta. */
+  .cofre:has(.music) .scene {
+    max-height: clamp(
+      165px,
+      calc(100svh - 405px - env(safe-area-inset-bottom)),
+      40svh
+    );
+  }
+  .cofre:has(.music) .actions,
+  .cofre:has(.music) .priceLine {
+    width: min(375px, calc(94.5vw - var(--music-space)));
+    margin-inline: 0 auto;
+  }
+  .cofre:has(.music) .actions .go {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: clamp(15px, 4.2vw, 17px);
+  }
+  @media (max-width: 350px) {
+    .cofre:has(.music) .actions svg {
+      display: none;
+    }
   }
 }
 @media (max-width: 440px) {

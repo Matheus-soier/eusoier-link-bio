@@ -213,7 +213,7 @@ export default function Reels() {
     }
     // O som da novelinha tem prioridade sobre a trilha opcional da página.
     const background = document.querySelector<HTMLMediaElement>(
-      "#inicio > header [data-soundtrack]",
+      "#inicio [data-soundtrack]",
     );
     if (background) {
       background.setAttribute("data-reel-active", "");

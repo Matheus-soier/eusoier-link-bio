@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { Pause, VolumeX } from "lucide-react";
+import { Music2, Pause, Play, VolumeX } from "lucide-react";
 import s from "./cofre.module.css";
 
 const pausedKey = "cofre-music-paused-v1";
@@ -96,6 +96,7 @@ export default function Soundtrack({ src }: { src: string }) {
   }, [src, failed]);
 
   if (failed) return null;
+  const Icon = needsTap ? VolumeX : playing ? Pause : Play;
   const label = needsTap
     ? "Ativar som"
     : playing
@@ -106,6 +107,7 @@ export default function Soundtrack({ src }: { src: string }) {
       {/* O player inline permite o início silencioso no Chrome. O arquivo contém só áudio. */}
       <video
         ref={player}
+        id="musica-cofre"
         data-soundtrack
         hidden
         aria-hidden="true"
@@ -123,16 +125,15 @@ export default function Soundtrack({ src }: { src: string }) {
         type="button"
         ref={button}
         className={s.music}
-        data-playing={playing}
+        data-playing={playing && !needsTap}
+        aria-controls="musica-cofre"
         aria-label={label}
         title={label}
       >
-        {playing && !needsTap ? (
-          <Pause size={17} fill="currentColor" aria-hidden />
-        ) : (
-          <VolumeX size={19} aria-hidden />
-        )}
-        <span>{label}</span>
+        <Icon size={23} fill={needsTap ? "none" : "currentColor"} aria-hidden />
+        <span aria-hidden>
+          <Music2 size={13} strokeWidth={2.6} />
+        </span>
       </button>
     </>
   );
