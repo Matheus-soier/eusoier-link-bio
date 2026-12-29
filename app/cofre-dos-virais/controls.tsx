@@ -250,24 +250,21 @@ export function Pay({
             />
             <div className={u.copy}>
               <h3 id="titulo-oferta">
-                Por mais R$ {Math.round(upgrade.value - value)}, <br />
-                leve o Completo.
+                Espera. O módulo Ganhar Dinheiro só vem no Completo.
               </h3>
-              <p>Você leva tudo do Básico e mais 4 extras.</p>
+              <p>Leve tudo por mais R$ {Math.round(upgrade.value - value)}.</p>
               <ul>
                 <li>
-                  <Check aria-hidden />3 ideias de episódio pra sua história
-                </li>
-                <li>
-                  <Check aria-hidden />5 modelos de história
+                  <Check aria-hidden />
+                  25 aulas, incluindo as 13 do Básico
                 </li>
                 <li>
                   <Check aria-hidden />
-                  12 soluções pra problemas comuns
+                  Mensagens pra clientes e marcas
                 </li>
                 <li>
                   <Check aria-hidden />
-                  Controle de custos por episódio
+                  Plano de 30 dias
                 </li>
               </ul>
               <div className={u.price} id="preco-oferta">
@@ -287,7 +284,7 @@ export function Pay({
                 Continuar com o Básico por {price(value)}
               </a>
               <small>
-                <LockKeyhole size={13} aria-hidden /> Pagamento único pela Hubla
+                <LockKeyhole size={13} aria-hidden /> Pagamento único
               </small>
             </div>
           </div>

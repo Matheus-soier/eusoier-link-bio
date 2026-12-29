@@ -61,8 +61,15 @@
   letter-spacing: -0.045em;
   color: #ffdb83;
 }
+.copy h3 {
+  font-size: clamp(24px, 6.9vw, 31px);
+  text-wrap: balance;
+  line-height: 1.08;
+}
 .copy p {
   margin: 13px auto;
+  font-size: 1.15em;
+  font-weight: 720;
   line-height: 1.35;
   color: #e5eaf5;
 }
@@ -146,7 +153,7 @@
     font-size: 14px;
   }
   .copy h3 {
-    font-size: 26px;
+    font-size: 24px;
   }
   .copy p {
     margin-block: 9px;
@@ -184,7 +191,7 @@
 }
 @media (max-height: 620px) {
   .art {
-    width: 69%;
+    width: 59%;
     margin-inline: auto;
   }
 }
@@ -192,8 +199,7 @@
   .modal {
     width: 526px;
   }
-  .art,
-  .copy br {
+  .art {
     display: none;
   }
   .copy {
