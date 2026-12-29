@@ -39,14 +39,84 @@ export function Effects() {
   return null;
 }
 
-export function Sample() {
+export function Demo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [manual, setManual] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function play(video: HTMLVideoElement) {
+    setFailed(false);
+    void video.play().catch((error: DOMException) => {
+      if (error.name !== "AbortError") setManual(true);
+    });
+  }
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    function preference() {
+      if (!video) return;
+      video.loop = !motion.matches;
+      if (motion.matches) video.pause();
+      setManual(motion.matches);
+    }
+    preference();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.3) video.pause();
+        else if (!motion.matches) play(video);
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(video);
+    motion.addEventListener("change", preference);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", preference);
+    };
+  }, []);
+
   return (
-    <a className={s.sample} href="#reels">
-      <span>
-        <Play size={14} fill="currentColor" aria-hidden />
-      </span>
-      Ver os Reels
-    </a>
+    <figure className={s.clip}>
+      <video
+        ref={ref}
+        width={720}
+        height={1280}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster="/cofre-dos-virais/da-foto-a-cena.webp"
+        src="/cofre-dos-virais/da-foto-a-cena.mp4"
+        aria-label="Minha foto vira um personagem 3D. Na cena de Volta pra casa, dou um abraço no Farofa."
+        onPlaying={() => setManual(false)}
+        onPause={(e) => {
+          if (!e.currentTarget.loop) setManual(true);
+        }}
+        onError={() => {
+          setFailed(true);
+          setManual(true);
+        }}
+      />
+      {manual && (
+        <button
+          type="button"
+          onClick={() => {
+            const video = ref.current;
+            if (!video) return;
+            if (failed) video.load();
+            play(video);
+          }}
+        >
+          <Play size={18} fill="currentColor" aria-hidden />
+          {failed ? "Tentar de novo" : "Ver demonstração"}
+        </button>
+      )}
+      <figcaption>
+        Da minha foto à cena de <strong>Volta pra casa</strong>.
+      </figcaption>
+    </figure>
   );
 }
 
@@ -160,7 +230,9 @@ export function Compare() {
           }}
         />
       </div>
-      <figcaption>Arraste para os lados e compare as duas versões.</figcaption>
+      <figcaption>
+        Arraste e compare as duas versões de <strong>O Despertador</strong>.
+      </figcaption>
     </figure>
   );
 }

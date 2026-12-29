@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   ArrowRight,
+  ArrowDown,
   Check,
   Star,
   Ticket,
@@ -15,12 +16,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { profile } from "@/lib/content";
-import { Compare, Effects, Pay, Sample } from "./controls";
+import { Compare, Demo, Effects, Pay } from "./controls";
 import { Fraunces } from "next/font/google";
 import { Marquee } from "./promotion";
 import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
+import Grade from "./Grade";
 import CofreFooter, { Brand, root } from "./CofreFooter";
 import { MetaPixel } from "./MetaPixel";
 import Soundtrack from "./Soundtrack";
@@ -35,7 +37,7 @@ const url = profile.url + root;
 const title =
   "Cofre dos Virais | Ganhe dinheiro com novelinhas 3D feitas com IA";
 const description =
-  "Aprenda com Matheus Soier a criar e postar novelinhas 3D com IA, sem aparecer e sem saber desenhar. Conheça 5 jeitos de ganhar dinheiro com elas.";
+  "Aprenda com Matheus Soier a criar e postar novelinhas 3D com IA, sem aparecer e sem saber desenhar. Veja 3 caminhos pra transformar suas histórias em renda.";
 const images = [
   {
     url: url + "/novelinha-3d.jpg",
@@ -67,14 +69,14 @@ const offers = [
     name: "Completo",
     value: regularPrice,
     href: "https://pay.hubla.com.br/BElbaDDHL3AdNpTBqTrA",
-    desc: "Crie, poste e ganhe dinheiro.",
+    desc: "Aprenda a criar, postar e monetizar suas novelinhas.",
     items: [
-      ["25 aulas", "em 9 módulos, com tudo do Básico."],
-      ["Módulo Ganhar Dinheiro", "com 5 caminhos e um plano de 30 dias."],
+      ["25 videoaulas", "em 9 módulos, com tudo do Básico."],
+      ["Módulo Ganhar Dinheiro", "com um plano de ação de 30 dias."],
       ["Mensagens prontas", "pra falar com clientes e marcas."],
       ["5 modelos de história", "pra criar novos episódios."],
       ["Análise de cinco vídeos meus", "pra entender o que prende a atenção."],
-      ["Kit pra produzir mais rápido", "com IA."],
+      ["Kit de produção", "pra agilizar os próximos vídeos."],
     ],
   },
   {
@@ -86,24 +88,28 @@ const offers = [
     },
     value: 9.9,
     href: "https://pay.hubla.com.br/jRSsTPjc4gmWpn5jtpBt",
-    desc: "Crie a sua primeira novelinha.",
+    desc: "Aprenda a criar e postar sua primeira novelinha.",
     items: [
-      ["13 aulas", "da ideia ao vídeo postado."],
-      ["O Despertador", "pronto pra treinar em um episódio de 30 segundos."],
+      ["13 videoaulas", "em 5 módulos, da ideia à publicação."],
+      ["O Despertador", "com a história pronta pra você treinar."],
       ["Seu personagem 3D", "a partir das suas fotos."],
     ],
   },
 ];
 
 const incomeIdeas = [
-  ["Cobre por vídeo.", "Você cria, o cliente paga."],
-  ["Feche com marcas.", "A marca paga pra entrar na sua história."],
   [
-    "Venda o que você já faz.",
-    "Seu personagem atrai e o seu perfil fecha a venda.",
+    "Monetize suas views",
+    "Algumas plataformas pagam pelas visualizações dos seus vídeos. Comece conferindo no painel de monetização se o seu perfil atende às regras de cada uma.",
   ],
-  ["Ensine.", "Oficina, mentoria ou produto digital."],
-  ["Monte sua agência.", "Vários clientes, uma rotina pronta."],
+  [
+    "Cresça e venda",
+    "Mostre seu produto dentro de uma história e convide quem assistiu a conhecer a oferta no link da bio. Se preferir, vire afiliado e indique o próprio Cofre.",
+  ],
+  [
+    "Preste serviços",
+    "Produza novelinhas pra pessoas e empresas e cobre por vídeo. Pra começar, crie uma cena de 10 segundos com um personagem fictício e ofereça a história completa a um negócio do seu bairro.",
+  ],
 ];
 
 const steps = [
@@ -123,8 +129,28 @@ const questions = [
     "Sim. As aulas começam do zero. Você já tem uma história pronta pra treinar, O Despertador, e pode seguir o passo a passo até postar seu primeiro vídeo.",
   ],
   [
+    "Preciso de um computador potente?",
+    "Não. A geração é online e dá pra montar e postar o vídeo pelo celular. O kit opcional pra produzir mais rápido no Completo usa computador e pode exigir uma assinatura à parte.",
+  ],
+  [
+    "Quanto gasto de créditos por vídeo?",
+    "Pra criar a novelinha O Despertador, de 31 segundos, usei 204 créditos. Nos planos regulares que consultei, isso equivale a cerca de R$ 14 a R$ 16 em créditos. É a parcela usada do plano, que você contrata à parte. O custo muda com a duração, a resolução e as cenas que você refizer.",
+  ],
+  [
+    "Em quanto tempo começo a ver resultados?",
+    "Em menos de uma hora de aula você aprende a criar e postar sua primeira novelinha. Pra produzir o vídeo, reserve algumas horas. Não existe prazo garantido pra ganhar seguidores, ter views ou fechar a primeira venda.",
+  ],
+  [
+    "Posso vender vídeos para clientes usando o que aprendi?",
+    "Sim. Você pode cobrar por histórias originais. Combine com o cliente onde o vídeo vai circular e use imagens, vozes e músicas autorizadas pra uso comercial. Os materiais do curso são pra seu uso e não podem ser revendidos.",
+  ],
+  [
+    "Posso me tornar afiliado do Cofre dos Virais?",
+    "Sim. Alunos do Básico e do Completo podem clicar em “Afiliar-se” no topo da área de membros e pegar o link de divulgação. A comissão é de 40% sobre as vendas do Cofre atribuídas ao seu link, conforme as regras do programa.",
+  ],
+  [
     "Qual plano eu escolho?",
-    "No Básico, as 13 aulas te levam da ideia ao vídeo postado. O Completo tem 25 aulas no total e inclui o módulo Ganhar Dinheiro, com mensagens pra abordar clientes e marcas, um modelo de acordo e um plano de 30 dias.",
+    "Se você quer criar e postar a primeira novelinha, comece pelas 13 videoaulas do Básico. Se quer também aprender a ganhar dinheiro com ela, o Completo inclui 25 videoaulas, mensagens pra abordar clientes e marcas, um modelo de acordo e um plano de 30 dias.",
   ],
   [
     "O que eu recebo depois da compra?",
@@ -132,7 +158,7 @@ const questions = [
   ],
   [
     "Tenho garantia de ganhar dinheiro ou de ter as mesmas views?",
-    "Não. Os números que mostro são do meu perfil, que já tinha público. O alcance varia de vídeo pra vídeo. A renda depende das vendas que você fizer. Pra receber por visualizações, você precisa cumprir as regras da plataforma.",
+    "Não. Os números que mostro são do meu perfil, que já tinha público. O alcance varia de vídeo pra vídeo. A renda depende do caminho que você escolher e dos resultados que alcançar. Pra receber por visualizações, você precisa cumprir as regras da plataforma.",
   ],
   [
     "Tem algum custo além do curso?",
@@ -214,7 +240,8 @@ export default function Cofre() {
           <nav aria-label="Nesta página">
             <a href="#reels">Os Reels</a>
             <a href="#dinheiro">Como ganhar</a>
-            <a href="#como">O curso</a>
+            <a href="#como">Demonstração</a>
+            <a href="#grade">Aulas</a>
             <a href="#duvidas">Dúvidas</a>
           </nav>
         </div>
@@ -265,20 +292,16 @@ export default function Cofre() {
             </h1>
             <p className={s.intro}>
               Eu fiz mais de 10 milhões de views em 24 horas com elas. No Cofre,
-              eu te mostro como criar a sua, postar e transformar view em
-              dinheiro. Sem aparecer e sem saber desenhar.
+              eu te mostro como criar a sua, atrair seguidores e transformar
+              essa atenção em renda.
             </p>
-            <div className={s.actions}>
-              <PlansLink>Quero ganhar com novelinhas</PlansLink>
-              <Sample />
-            </div>
-            <div className={s.priceLine}>
-              <ShieldCheck size={17} aria-hidden />
-              <span>
-                Acesso imediato · Pagamento&nbsp;único · 7&nbsp;dias
-                de&nbsp;garantia
-              </span>
-            </div>
+            <p className={s.benefits}>
+              Sem aparecer · Sem&nbsp;saber&nbsp;desenhar<span> · </span>
+              <strong>Começando&nbsp;do&nbsp;zero</strong>
+            </p>
+            <a className={s.sample} href="#reels">
+              Ver os vídeos <ArrowDown size={19} aria-hidden />
+            </a>
             <div id="cofre-aviso" />
           </div>
         </div>
@@ -303,7 +326,7 @@ export default function Cofre() {
           </div>
           <div>
             <h2 className={s.incomeTitle}>
-              <em>5 jeitos</em> de transformar novelinha em dinheiro.
+              <em>3 caminhos</em> pra ganhar dinheiro com novelinhas.
             </h2>
             <ol>
               {incomeIdeas.map(([heading, copy]) => (
@@ -313,16 +336,33 @@ export default function Cofre() {
                 </li>
               ))}
             </ol>
-            <p className={s.platforms}>
-              E ainda tem as plataformas que pagam por visualização.
-            </p>
-            <PlansLink>Quero começar a ganhar</PlansLink>
+            <aside className={s.example}>
+              <h3>Quanto cobrar por um vídeo?</h3>
+              <p>
+                A{" "}
+                <a
+                  href="https://ludificando.com/seuvideo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ludificando
+                </a>{" "}
+                anuncia um vídeo 3D de até 30 segundos por{" "}
+                <strong>R$&nbsp;127</strong>. É uma referência de preço, sem
+                garantia de venda.
+              </p>
+              <p>
+                No <strong>Completo</strong>, você aprende a calcular o seu
+                preço e recebe um modelo de acordo pra fechar com o cliente.
+              </p>
+            </aside>
+            <PlansLink>Quero aprender a monetizar</PlansLink>
           </div>
         </div>
       </section>
       <section className={s.demo} id="como">
         <div className={s.width} data-enter="">
-          <div id="guia">
+          <div id="guia" className={s.guide}>
             <p className={s.label}>
               <Clapperboard size={18} aria-hidden /> Como funciona
             </p>
@@ -330,8 +370,9 @@ export default function Cofre() {
               Do zero ao vídeo postado <em>em 4 passos.</em>
             </h2>
             <p>
-              Em menos de 1 hora de aula, você já sabe como criar a sua
-              primeira.
+              Em <strong>menos de 1 hora de aula</strong>, você aprende a criar
+              sua primeira novelinha. Sem câmera, sem estúdio e sem saber
+              desenhar.
             </p>
             <ol className={s.steps}>
               {steps.map(({ title, icon: Icon }, index) => (
@@ -344,17 +385,15 @@ export default function Cofre() {
                 </li>
               ))}
             </ol>
-            <p>
-              Sem ideia pra começar? <strong>O Despertador</strong> já vem com a
-              história pronta pra você treinar.
-            </p>
-            <a className={s.textLink} href="#planos">
-              Escolher meu ingresso <ChevronDown size={18} aria-hidden />
-            </a>
           </div>
+          <Demo />
           <Compare />
         </div>
+        <a className={s.textLink} href="#grade">
+          Conhecer as aulas <ChevronDown size={18} aria-hidden />
+        </a>
       </section>
+      <Grade />
       <section className={[s.plans, display.variable].join(" ")} id="planos">
         <div className={s.width}>
           <img
@@ -369,8 +408,8 @@ export default function Cofre() {
             Escolha seu <em>ingresso.</em>
           </h2>
           <p>
-            Pagamento único. Acesso imediato às aulas em vídeo e aos arquivos do
-            seu plano.
+            Pagamento&nbsp;único · Acesso&nbsp;imediato ·
+            7&nbsp;dias&nbsp;de&nbsp;garantia
           </p>
 
           <div className={t.tickets}>

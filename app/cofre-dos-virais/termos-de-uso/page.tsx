@@ -26,16 +26,16 @@ export default function Terms() {
               </p>
               <ul>
                 <li>
-                  <strong>Curso Básico.</strong> 13 aulas sobre a criação e a
-                  publicação da primeira novelinha, material de apoio para o
-                  personagem e o exercício “O Despertador”, uma história de 30
-                  segundos.
+                  <strong>Curso Básico.</strong> 13 videoaulas sobre a criação e
+                  a publicação da primeira novelinha, material de apoio para o
+                  personagem e o exercício “O Despertador”, uma história de
+                  cerca de 30 segundos.
                 </li>
                 <li>
-                  <strong>Curso Completo.</strong> 25 aulas no total. Inclui o
-                  Básico, o módulo Ganhar Dinheiro, mensagens prontas, cinco
-                  modelos de história, a análise de cinco vídeos de Matheus
-                  Soier e um kit de produção.
+                  <strong>Curso Completo.</strong> 25 videoaulas no total.
+                  Inclui o Básico, o módulo Ganhar Dinheiro, mensagens prontas,
+                  cinco modelos de história, a análise de cinco vídeos de
+                  Matheus Soier e um kit de produção.
                 </li>
               </ul>
               <p>

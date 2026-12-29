@@ -50,9 +50,7 @@
 .brand,
 .header nav,
 .go,
-.actions,
 .label,
-.priceLine,
 .sample,
 .textLink,
 .notice,
@@ -156,7 +154,6 @@
   transition: color 0.2s;
 }
 .header nav a:hover,
-.sample:hover,
 .footer a:hover {
   color: var(--gold);
 }
@@ -295,7 +292,6 @@
 .intro,
 .demo p:not(.label),
 .inside li p,
-.platforms,
 .plans > .width > p,
 .faq p {
   font-size: clamp(17px, 1.38vw, 20px);
@@ -308,9 +304,13 @@
   color: #e3e8f3;
   text-wrap: pretty;
 }
-.actions {
-  gap: 28px;
-  margin: 31px 0 19px;
+.benefits {
+  margin-block: 20px;
+  color: var(--white);
+  font-size: clamp(13px, 1.18vw, 16px);
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
 }
 .go {
   position: relative;
@@ -360,31 +360,24 @@
 }
 .sample {
   gap: 10px;
-  font-size: 16px;
-  font-weight: 650;
+  min-height: 46px;
+  padding: 10px 22px;
+  width: fit-content;
+  font-size: 17px;
+  font-weight: 670;
+  border-radius: 999px;
+  border: 1px solid #ffc44aaa;
+  background: #06112780;
+  color: var(--gold);
 }
-.sample span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid #ffffff75;
-  background: #14243a99;
-  padding-left: 2px;
+.sample:hover {
+  color: var(--deep);
+  background: var(--gold);
 }
-.priceLine,
 .notice {
   gap: 6px;
   font-size: 14px;
   color: #cad2e0;
-}
-.priceLine span {
-  text-wrap: balance;
-}
-.priceLine svg,
-.notice svg {
-  margin-right: 2px;
 }
 .demo,
 .inside,
@@ -400,7 +393,46 @@
   gap: 8%;
 }
 .demo .width {
-  grid-template-columns: 1fr 1.14fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas: "guide clip" "compare clip";
+  row-gap: 24px;
+  max-width: 1072px;
+}
+.guide {
+  grid-area: guide;
+}
+.compare {
+  grid-area: compare;
+}
+.clip {
+  grid-area: clip;
+  width: min(100%, 414px);
+  justify-self: center;
+  position: relative;
+}
+.clip video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  border-radius: 24px;
+  box-shadow: 0 22px 52px #01091a59;
+  background: var(--deep);
+}
+.clip button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--deep);
 }
 .demo {
   background: #0e1d34;
@@ -426,7 +458,7 @@
 }
 .steps {
   container-type: inline-size;
-  margin-block: 27px;
+  margin-top: 27px;
   display: grid;
   grid-template-columns: 1.15fr 1.2fr 0.8fr 0.75fr;
 }
@@ -480,8 +512,25 @@
   margin-top: 0;
   font-size: clamp(36px, 3.6vw, 54px);
 }
-.platforms {
+.example {
+  border-left: 3px solid var(--gold);
+  padding: 2px 0 2px 19px;
+  margin-top: 30px;
+}
+.example p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft);
   text-wrap: pretty;
+}
+.example a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.example strong {
+  color: var(--gold);
 }
 .closing {
   background: radial-gradient(ellipse at 50% 95%, #1a3966, #0a182f 80%);
@@ -504,7 +553,7 @@
   width: fit-content;
   gap: 9px;
   font-weight: 700;
-  margin-top: 25px;
+  margin: 34px auto 0;
   color: var(--gold);
 }
 .compare > div {
@@ -589,10 +638,12 @@
   outline: 3px solid var(--gold);
   outline-offset: 6px;
 }
+.clip figcaption,
 .compare figcaption {
   text-align: center;
   color: #c2ccde;
   margin: 16px 6px 0;
+  text-wrap: balance;
   font-size: 14px;
 }
 .poster {
@@ -660,6 +711,7 @@
 }
 .plans > .width > p {
   margin-block: 16px;
+  text-wrap: balance;
 }
 .notice {
   width: fit-content;
@@ -830,9 +882,6 @@
   .header nav {
     gap: 23px;
   }
-  .actions {
-    gap: 15px;
-  }
   .go {
     font-size: 16px;
     padding-inline: 20px;
@@ -866,7 +915,7 @@
   .demo .width,
   .inside .width,
   .faq .width {
-    gap: 5%;
+    column-gap: 5%;
   }
   .inside li {
     padding-left: 41px;
@@ -885,8 +934,8 @@
   .copy {
     padding-block: 52px 64px;
   }
-  .priceLine {
-    font-size: 12px;
+  .demo .width {
+    grid-template-areas: "guide" "clip" "compare";
   }
   .demo .width,
   .inside .width,
@@ -971,29 +1020,19 @@
     font-size: 16px;
     line-height: 1.43;
   }
-  .actions {
-    margin: 21px auto 17px;
-    width: min(100%, 375px);
-    justify-content: center;
-  }
   .go {
     min-height: 54px;
     font-size: 17px;
   }
-  .actions .go {
-    width: 100%;
-  }
   .sample {
-    display: none;
+    font-size: 16px;
   }
-  .priceLine {
-    font-size: clamp(11px, 3.35vw, 14px);
-    letter-spacing: -0.015em;
-    justify-content: center;
-    flex-wrap: wrap;
+  .benefits {
+    font-size: clamp(12px, 3.35vw, 15px);
+    margin-block: 16px;
   }
-  .priceLine svg {
-    display: none;
+  .clip {
+    max-width: min(100%, 39svh);
   }
   .demo,
   .inside,
@@ -1084,15 +1123,18 @@
   }
 }
 @media (max-width: 375px) {
-  .actions .go,
+  .inside .go,
   .closing .go {
     font-size: 16px;
     gap: 8px;
     padding-inline: 9px;
   }
-  .priceLine {
-    font-size: clamp(11px, 3.38vw, 12.5px);
-    letter-spacing: -0.025em;
+  .benefits span {
+    display: none;
+  }
+  .benefits strong {
+    display: block;
+    font-weight: inherit;
   }
   .brand {
     font-size: 17px;
@@ -1119,51 +1161,29 @@
     font-size: 15px;
     line-height: 1.4;
   }
-  .actions {
-    margin-block: 17px 14px;
-  }
-  .actions .go {
-    min-height: 50px;
-    padding-block: 10px;
-  }
-}
-@media (max-width: 375px) and (max-height: 600px) {
-  .scene {
-    height: 210px;
-  }
-  .actions {
-    margin-top: 13px;
+  .benefits {
+    margin-block: 10px;
   }
 }
 @media (max-width: 730px) and (orientation: portrait) {
-  /* Deixe o fim da oferta visível acima do controle em telas mais baixas. */
   .cofre:has(.music) .scene {
-    max-height: max(210px, calc(100svh - 550px - env(safe-area-inset-bottom)));
+    max-height: max(165px, calc(100svh - 456px - env(safe-area-inset-bottom)));
   }
 }
-@media (max-width: 560px) and (max-height: 770px) and (orientation: portrait) {
-  /* Em telas curtas o controle fica ao lado do CTA, em vez de sobre a seta. */
+@media (max-width: 730px) and (max-height: 710px) and (orientation: portrait) {
   .cofre:has(.music) .scene {
-    max-height: clamp(
-      165px,
-      calc(100svh - 405px - env(safe-area-inset-bottom)),
-      40svh
-    );
+    max-height: max(140px, calc(100svh - 430px - env(safe-area-inset-bottom)));
   }
-  .cofre:has(.music) .actions,
-  .cofre:has(.music) .priceLine {
-    width: min(375px, calc(94.5vw - var(--music-space)));
-    margin-inline: 0 auto;
+}
+@media (max-width: 360px) and (max-height: 610px) {
+  .header .width {
+    height: 49px;
   }
-  .cofre:has(.music) .actions .go {
-    gap: 6px;
-    padding-inline: 8px;
-    font-size: clamp(15px, 4.2vw, 17px);
+  .copy .label {
+    display: none;
   }
-  @media (max-width: 350px) {
-    .cofre:has(.music) .actions svg {
-      display: none;
-    }
+  .copy {
+    margin-top: -8px;
   }
 }
 @media (max-width: 440px) {
