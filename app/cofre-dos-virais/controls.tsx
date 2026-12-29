@@ -87,9 +87,9 @@ export function Demo() {
         loop
         playsInline
         preload="none"
-        poster="/cofre-dos-virais/da-foto-a-cena.webp"
-        src="/cofre-dos-virais/da-foto-a-cena.mp4"
-        aria-label="Minha foto vira um personagem 3D. Na cena de Volta pra casa, dou um abraço no Farofa."
+        poster="/cofre-dos-virais/da-foto-a-cena.webp?v=perfil"
+        src="/cofre-dos-virais/da-foto-a-cena.mp4?v=perfil"
+        aria-label="Na foto de perfil, estou de boné azul e moletom preto. A imagem vira meu personagem 3D. Na cena de Volta pra casa, dou um abraço no Farofa."
         onPlaying={() => setManual(false)}
         onPause={(e) => {
           if (!e.currentTarget.loop) setManual(true);
