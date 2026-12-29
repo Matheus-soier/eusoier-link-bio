@@ -12,6 +12,14 @@ import styles from "./reels.module.css";
 
 const reels = [
   {
+    slug: "cachorro",
+    name: "Volta pra casa",
+    scene:
+      "Farofa olha das nuvens para o Soier e pede pra ser o cachorro dele de novo. Na segunda parte, Nina pergunta se a cachorrinha dela também pode voltar.",
+    // A continuação começa após os 2.030 quadros da primeira parte, a 24 fps.
+    partTwoAt: 2030 / 24,
+  },
+  {
     slug: "viagem",
     name: "Viagem das amigas",
     scene:
@@ -56,6 +64,8 @@ function Preview({
   const video = useRef<HTMLVideoElement>(null);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [inPartTwo, setInPartTwo] = useState(false);
+  const { partTwoAt } = reel;
   const action = listening ? "Silenciar" : "Assistir com som";
 
   return (
@@ -73,6 +83,13 @@ function Preview({
           height={960}
           poster={`${source}.webp`}
           aria-label={reel.scene}
+          onTimeUpdate={
+            listening && partTwoAt
+              ? (event) => {
+                  setInPartTwo(event.currentTarget.currentTime >= partTwoAt);
+                }
+              : undefined
+          }
           onPlaying={() => setLoading(false)}
           onWaiting={() => setLoading(true)}
           onError={(event) => {
@@ -85,7 +102,27 @@ function Preview({
             media="(prefers-reduced-motion: no-preference)"
           />
         </video>
+        {listening && partTwoAt && (
+          <button
+            type="button"
+            className={styles.jump}
+            aria-controls={`reel-${reel.slug}`}
+            aria-label={inPartTwo ? "Voltar à parte 1" : "Ir para a parte 2"}
+            disabled={loading}
+            onClick={() => {
+              if (video.current)
+                video.current.currentTime = inPartTwo ? 0 : partTwoAt;
+            }}
+          >
+            {inPartTwo && <ChevronLeft size={16} aria-hidden />}
+            {inPartTwo ? "Parte 1" : "Parte 2"}
+            {!inPartTwo && <ChevronRight size={16} aria-hidden />}
+          </button>
+        )}
         <div className={styles.caption}>
+          {partTwoAt && !listening && (
+            <span className={styles.parts}>Partes 1 e 2</span>
+          )}
           <strong>{reel.name}</strong>
           {failed && (
             <span role="status">Falha ao carregar. Tente de novo.</span>
@@ -99,6 +136,7 @@ function Preview({
             onClick={() => {
               if (!video.current) return;
               setFailed(false);
+              setInPartTwo(false);
               setLoading(!listening);
               onToggle(video.current, `${source}-completo.mp4`);
             }}
