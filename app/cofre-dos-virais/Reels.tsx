@@ -216,12 +216,12 @@ export default function Reels() {
       <div className={styles.inner}>
         <h2 id="titulo-reels">
           <span>
-            <em>+10 milhões</em> de views.
+            <em>+10 milhões</em> de views
           </span>{" "}
+          <span>em 24 horas.</span>{" "}
           <span>
-            <em>+15 mil</em> seguidores.
-          </span>{" "}
-          <span>Em 24 horas.</span>
+            <em>+30 mil</em> seguidores.
+          </span>
         </h2>
         <p className={styles.intro}>
           Esses são alguns dos vídeos. Feitos com IA, do jeito que eu te ensino
