@@ -6,6 +6,8 @@ import { CompanyCard } from "@/components/site/company-card";
 import { ScrambleText } from "@/components/site/scramble-text";
 import { education, profile, socials } from "@/lib/content";
 
+export const metadata = { icons: { icon: "/favicon.ico" } };
+
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
 const Label = ({ children }: { children: React.ReactNode }) => (

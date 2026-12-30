@@ -24,7 +24,6 @@ export function legalMetadata(key: DocumentKey, description: string): Metadata {
     title,
     description,
     alternates: { canonical: url },
-    icons: { icon: root + "/soier.webp" },
     openGraph: {
       title,
       description,
