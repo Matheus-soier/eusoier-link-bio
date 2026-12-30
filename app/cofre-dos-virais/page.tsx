@@ -52,7 +52,6 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  icons: { icon: root + "/soier.webp" },
   openGraph: {
     title,
     description,
