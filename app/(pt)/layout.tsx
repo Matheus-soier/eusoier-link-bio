@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import SiteDocument from "../SiteDocument";
 import { profile } from "@/lib/content";
-
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const title = `${profile.name} — ${profile.headline.replace(/\.$/, "")}`;
 
@@ -28,14 +24,6 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
-    </html>
-  );
+export default function PtLayout({ children }: { children: React.ReactNode }) {
+  return <SiteDocument lang="pt-BR">{children}</SiteDocument>;
 }
