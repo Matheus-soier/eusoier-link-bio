@@ -1,5 +1,23 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import s from "./cofre.module.css";
+import ui from "./cinema.module.css";
+
+export function Wordmark() {
+  return (
+    <a
+      href="#inicio"
+      className={ui.wordmark}
+      aria-label="Cofre dos Virais, início"
+    >
+      <img
+        src={root + "/logo-horizontal.webp"}
+        width={660}
+        height={264}
+        alt="Cofre dos Virais"
+      />
+    </a>
+  );
+}
 
 export const root = "/cofre-dos-virais";
 export const company = {
@@ -50,7 +68,7 @@ export default function CofreFooter({
     <footer className={s.footer}>
       <div className={s.width}>
         <div className={s.footerTop}>
-          <Brand href={current ? root : "#inicio"} />
+          {current ? <Brand href={root} /> : <Wordmark />}
           <nav aria-label="Informações legais">
             {Object.entries(documents).map(([key, doc]) => (
               <a
@@ -88,6 +106,18 @@ export default function CofreFooter({
           </div>
         </div>
         <div className={s.finePrint} id="cookies">
+          {!current && (
+            <p className={ui.privacy}>
+              Usamos o Pixel da Meta e cookies para medir anúncios.{" "}
+              <a
+                href={documents.privacy.path + "#visita"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Privacidade
+              </a>
+            </p>
+          )}
           <p>
             Esta página é independente e não tem vínculo, patrocínio ou endosso
             do Google ou do Facebook (Meta).
