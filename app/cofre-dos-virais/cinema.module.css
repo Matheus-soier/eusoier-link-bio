@@ -1,3 +1,15 @@
+/* A página de bio trava o documento. A LP precisa rolar mesmo sem suporte a :has(). */
+:global(html).document,
+.document body {
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+@media (pointer: coarse) {
+  :global(html).document.document {
+    scroll-behavior: auto;
+  }
+}
 .page.page {
   --deep: #0d0d0f;
   --gold: #ffcf63;
@@ -83,6 +95,7 @@
 .posters {
   position: relative;
   isolation: isolate;
+  overflow-anchor: none;
   grid-area: 1 / 2;
   container-type: inline-size;
   touch-action: pan-y pinch-zoom;
@@ -144,10 +157,15 @@
 .still[data-slot="2"] {
   transform: translate3d(111%, 9%, 0) rotate(16deg) scale(0.68);
 }
-.still img {
+.still video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+}
+.still video::-webkit-media-controls {
+  display: none;
 }
 .still::after {
   content: "";
