@@ -3,7 +3,6 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import {
   ArrowRight,
-  ArrowDown,
   Check,
   Star,
   Ticket,
@@ -17,19 +16,24 @@ import {
 } from "lucide-react";
 import { profile } from "@/lib/content";
 import { Compare, Demo, Effects, Pay } from "./controls";
-import { Fraunces } from "next/font/google";
-import { Marquee } from "./promotion";
+import { DM_Serif_Display, Fraunces } from "next/font/google";
+import Hero from "./Hero";
+import ui from "./cinema.module.css";
 import t from "./tickets.module.css";
 import g from "./guarantee.module.css";
 import Reels from "./Reels";
 import Grade from "./Grade";
-import Depoimentos from "./Depoimentos";
-import CofreFooter, { Brand, documents, root } from "./CofreFooter";
+import CofreFooter, { root } from "./CofreFooter";
 import { MetaPixel } from "./MetaPixel";
-import meta from "./meta.module.css";
 import Soundtrack from "./Soundtrack";
 import s from "./cofre.module.css";
 
+const editorial = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--editorial",
+});
 const display = Fraunces({
   subsets: ["latin"],
   weight: ["900"],
@@ -62,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images },
 };
-export const viewport: Viewport = { themeColor: "#070e1d" };
+export const viewport: Viewport = { themeColor: "#0c0c0e" };
 
 const regularPrice = 29.9;
 const offers = [
@@ -232,115 +236,29 @@ export default function Cofre() {
   const music = root + "/trilha-baixa.m4a";
   const hasMusic = existsSync(join(process.cwd(), "public", music));
   return (
-    <main className={s.cofre} id="inicio">
-      <MetaPixel value={regularPrice} />
+    <main
+      className={[s.cofre, ui.page, editorial.variable].join(" ")}
+      id="inicio"
+    >
+      {process.env.COFRE_LOCAL !== "1" && <MetaPixel value={regularPrice} />}
       <Effects />
-      <header className={s.header}>
-        <Marquee />
-        <div className={s.width}>
-          <Brand />
-          <nav aria-label="Nesta página">
-            <a href="#reels">Os Reels</a>
-            <a href="#dinheiro">Como ganhar</a>
-            <a href="#como">Demonstração</a>
-            <a href="#grade">Aulas</a>
-            <a href="#duvidas">Dúvidas</a>
-          </nav>
-        </div>
-      </header>
       {hasMusic && <Soundtrack src={music} />}
-      <section className={s.hero} aria-labelledby="promessa">
-        <div className={s.scene}>
-          <img
-            src={root + "/heroi.webp"}
-            alt="SOIER de boné azul abre o cofre iluminado, de onde sai uma fita de filme."
-            width="1672"
-            height="941"
-            fetchPriority="high"
-          />
-          <div className={s.dust} aria-hidden>
-            {Array.from({ length: 15 }, (_, i) => (
-              <i
-                key={i}
-                style={{
-                  left: 42 + ((i * 13) % 57) + "%",
-                  top: 11 + ((i * 29) % 84) + "%",
-                  animationDelay: -i * 0.78 + "s",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-        <div className={s.width}>
-          <div className={s.copy}>
-            <p className={s.label}>
-              <Clapperboard size={18} aria-hidden /> Por Matheus Soier
-            </p>
-            <h1 id="promessa">
-              Ganhe dinheiro <br />
-              com novelinhas <br />
-              <em>
-                3D feitas com IA.
-                <svg viewBox="0 0 400 25" fill="none" aria-hidden>
-                  <path
-                    d="M4 18Q154 -3 392 11Q333 11 276 19"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </em>
-            </h1>
-            <p className={s.intro}>
-              Eu fiz mais de 10 milhões de views em 24 horas com elas. No Cofre,
-              eu te mostro como criar a sua, atrair seguidores e transformar
-              essa atenção em renda.
-            </p>
-            <p className={s.benefits}>
-              Sem aparecer · Sem&nbsp;saber&nbsp;desenhar<span> · </span>
-              <strong>Começando&nbsp;do&nbsp;zero</strong>
-            </p>
-            <a className={s.sample} href="#reels">
-              Ver os vídeos <ArrowDown size={19} aria-hidden />
-            </a>
-            <aside className={meta.notice} aria-label="Cookies de publicidade">
-              <p>
-                Usamos o Pixel da Meta e cookies para medir anúncios.{" "}
-                <a
-                  href={documents.privacy.path + "#visita"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Privacidade
-                </a>
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
+      <Hero />
       <Reels />
       <section className={s.inside} id="dinheiro">
         <div className={s.width} data-enter="">
           <div className={s.turn}>
+            <p className={ui.kicker}>Monetização</p>
             <h2>
-              Você assiste novelinha todo dia.{" "}
-              <em>Agora pode ganhar com ela.</em>
+              Três caminhos pra <em>ganhar dinheiro.</em>
             </h2>
-            <div className={s.poster}>
-              <img
-                src={root + "/diretor.webp"}
-                loading="lazy"
-                width={1122}
-                height={1402}
-                alt="SOIER no estúdio com o personagem de O Despertador."
-              />
-            </div>
+            <p>
+              Você pode começar com uma história no seu perfil ou produzir a
+              primeira sob encomenda.
+            </p>
+            <PlansLink>Quero aprender a monetizar</PlansLink>
           </div>
           <div>
-            <h2 className={s.incomeTitle}>
-              <em>3 caminhos</em> pra ganhar dinheiro com novelinhas.
-            </h2>
             <ol>
               {incomeIdeas.map(([heading, copy]) => (
                 <li key={heading}>
@@ -369,7 +287,6 @@ export default function Cofre() {
                 preço e recebe um modelo de acordo pra fechar com o cliente.
               </p>
             </aside>
-            <PlansLink>Quero aprender a monetizar</PlansLink>
           </div>
         </div>
       </section>
@@ -407,17 +324,8 @@ export default function Cofre() {
         </a>
       </section>
       <Grade />
-      <Depoimentos />
       <section className={[s.plans, display.variable].join(" ")} id="planos">
         <div className={s.width}>
-          <img
-            className={s.seal}
-            loading="lazy"
-            width="196"
-            height="180"
-            src={root + "/marca.webp"}
-            alt="Cofre dos Virais"
-          />
           <h2 className={t.title}>
             Escolha seu <em>ingresso.</em>
           </h2>
