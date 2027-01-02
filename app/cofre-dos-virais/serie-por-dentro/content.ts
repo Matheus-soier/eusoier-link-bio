@@ -1,7 +1,9 @@
 // Oferta de pós-compra do Cofre. A Hubla traz o comprador pra cá depois do pagamento.
 export const price = 97;
-// Link de 1 clique da oferta A Série por Dentro: o comprador confirma na Hubla.
-export const checkout = "https://pay.hubla.com.br/PENDENTE";
+// Link de 1 clique da oferta A Série por Dentro: a Hubla reconhece quem acabou de
+// comprar, a pessoa escolhe as parcelas e confirma. Sem compra, abre o checkout.
+export const checkout =
+  "https://pay.hubla.com.br/fDbKs6Njb0QZqyavff7d/fast-checkout?plan=fDbKs6Njb0QZqyavff7d_one_time_9700_BRL";
 export const members = "https://app.hub.la";
 export const refund =
   "https://help.hub.la/hc/pt-br/como-solicitar-reembolso-na-hubla";
