@@ -2,8 +2,21 @@ import { META_PIXEL_ID, product } from "./meta";
 
 // O navegador executa este trecho no HTML inicial, antes da hidratação.
 // Só constantes do produto entram no script. Os parâmetros da URL ficam fora.
-export function MetaPixel({ value }: { value: number }) {
-  const content = { ...product, content_ids: ["cofre-dos-virais"], value };
+export function MetaPixel({
+  value,
+  name = product.content_name,
+  id = "cofre-dos-virais",
+}: {
+  value: number;
+  name?: string;
+  id?: string;
+}) {
+  const content = {
+    ...product,
+    content_name: name,
+    content_ids: [id],
+    value,
+  };
   return (
     <script
       id="cofre-meta-pixel"
